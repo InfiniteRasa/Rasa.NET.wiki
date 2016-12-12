@@ -1,4 +1,7 @@
-# account
+This is a list of all the databases used by the Rasa.NET project.
+
+
+# account   
 
 # characters
 
