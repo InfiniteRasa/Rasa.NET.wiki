@@ -1,4 +1,3 @@
-# Game packets
 Game packets are sent and received inside Protocol Packets, namely:
 * CallMethodMessage: Server to client comunication
 * CallServerMethodMessage: Client to server communication
@@ -6,16 +5,15 @@ Game packets are sent and received inside Protocol Packets, namely:
 The packets contain a marshalled python object: a tuple with the actual data inside that.
 
 <table>
-<thead>
-<tr>
-<th>Packet groups</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>[Character selection](https://github.com/InfiniteRasa/Rasa.NET/wiki/Packets#character-selection)</td>
-</tr>
-</tbody>
+<tr><th>Packet groups</th></tr>
+<tr><td><a href="#character-selection">Character Selection</a></td></tr>
+<tr><td><a href="#entering-the-world">Entering the world</a></td></tr>
 </table>
 
-## Character selection
+***
+
+# Character selection
+The character selection if the first step in logging in to the game, after the client authenticated itself.
+
+# Entering the world
+These packets are responsible to enter the selected character into the world.
