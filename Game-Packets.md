@@ -27,6 +27,7 @@ The character selection if the first step in logging in to the game, after the c
 ---
 
 ## BeginCharacterSelection
+BeginCharacterSelection is <a href="#client-packets">Client Packet</a>
 + Transitions the client to the character selection screen after authentication.
 <table>
 <tr>
@@ -68,6 +69,7 @@ The character selection if the first step in logging in to the game, after the c
 ---
 
 ## CharacterCreateSuccess
+CharacterCreateSuccess is <a href="#client-packets">Client Packet</a>
 + Confirm that character was created successfully
 <table>
 <tr>
@@ -161,6 +163,7 @@ These packets are client methods
 ---
 
 ## AckPing
+AckPing is <a href="#client-packets">Client Packet</a>
 + Measures ping between client and server
 <table>
 <tr>
@@ -174,14 +177,15 @@ These packets are client methods
 <tr>
 <td>clientTime</td>
 <td>double</td>
-<td>Time in ms, how long it takes the client to respond.</td>
+<td>Current time.</td>
 </tr>
 </table>
 
 ---
 
 ## BeginTeleport
-+ Packet that start teleportation sequence
+BeginTeleport is <a href="#client-packets">Client Packet</a>
++ Inform client that character teleportation sequence is started
 <table>
 <tr>
 <th>BeginTeleport()</th>
@@ -194,7 +198,8 @@ These packets are client methods
 ---
 
 ## CharacterDeleteSuccess
-+ Return does account still have characters or not.
+CharacterDeleteSuccess is <a href="#client-packets">Client Packet</a>
++ Inform client does account still have character's or not
 <table>
 <tr>
 <th colspan="3">CharacterDeleteSuccess(hasCharacters)</th>
@@ -214,7 +219,8 @@ These packets are client methods
 ---
 
 ## CharacterOptions
-+ Keeps track of saved character options
+CharacterOptions is <a href="#client-packets">Client Packet</a>
++ Inform client about character saved options
 <table>
 <tr>
 <th colspan="3">CharacterOptions(optionsList)</th>
@@ -256,7 +262,8 @@ These packets are client methods
 ---
 
 ## ChooseInstanceList
-+ Display an instance list the user can choose from to go to a shared map
+ChooseInstanceList is <a href="#client-packets">Client Packet</a>
++ Inform client about available instances
 <table>
 <tr>
 <th colspan="3">ChooseInstanceList(instances)</th>
@@ -293,13 +300,12 @@ These packets are client methods
 ---
 
 ## CreatePhysicalEntity
+CreatePhysicalEntity is <a href="#client-packets">Client Packet</a>
 + Informs the client to create a physical entity using the given information.
 The entityId and classId parameters are required for the client entity
 manager's CreateEntity method.  The entityData parameter is a list of tuples
 of the form (methodName, methodArgs).  The methodName is transformed into
 Recv_ + methodName before calling it on the entity.
-
-CreatePhysicalEntity(entityId, classId, entityData)
 <table>
 <tr>
 <th colspan="3">CreatePhysicalEntity(entityId, classId, entityData)</th>
@@ -350,184 +356,229 @@ CreatePhysicalEntity(entityId, classId, entityData)
 
 ---
 ## CustomizationChoices
-CustomizationChoices(entityId, choices)
+CustomizationChoices is <a href="#client-packets">Client Packet</a>
++ CustomizationChoices(entityId, choices)
 
 ---
 ## DeleteCharacterFailed
-DeleteCharacterFailed()
+DeleteCharacterFailed is <a href="#client-packets">Client Packet</a>
++ DeleteCharacterFailed()
 
 ---
 ## DestroyPhysicalEntity
-DestroyPhysicalEntity(entityId)
+DestroyPhysicalEntity is <a href="#client-packets">Client Packet</a>
++ DestroyPhysicalEntity(entityId)
 
 ---
 ## DevRQSWindow
-DevRQSWindow()
+DevRQSWindow is <a href="#client-packets">Client Packet</a>
++ DevRQSWindow()
 
 ---
 ## DevStartMapAck
-DevStartMapAck(contextIdList)
+DevStartMapAck is <a href="#client-packets">Client Packet</a>
++ DevStartMapAck(contextIdList)
 
 ---
 ## DisplayDestinationContextNotification
-DisplayDestinationContextNotification(contextID)
+DisplayDestinationContextNotification is <a href="#client-packets">Client Packet</a>
++ DisplayDestinationContextNotification(contextID)
 
 ---
 ## DisplayMapErrors
-DisplayMapErrors(errorList)
+DisplayMapErrors is <a href="#client-packets">Client Packet</a>
++ DisplayMapErrors(errorList)
 
 ---
 
 ## DisplayPlayerNotification
-DisplayPlayerNotification(notificationTypeId, msgId, args = { })
+DisplayPlayerNotification is <a href="#client-packets">Client Packet</a>
++ DisplayPlayerNotification(notificationTypeId, msgId, args = { })
 
 ---
 ## DisplayPlayerTutorialNotification
-DisplayPlayerTutorialNotification(tutorialId)
+DisplayPlayerTutorialNotification is <a href="#client-packets">Client Packet</a>
++ DisplayPlayerTutorialNotification(tutorialId)
 
 ---
 ## DisplaySystemMessage
-DisplaySystemMessage(msgId, args = { }, filterId = _clientmessagefilter.SYSTEM_GENERAL)
+DisplaySystemMessage is <a href="#client-packets">Client Packet</a>
++ DisplaySystemMessage(msgId, args = { }, filterId = _clientmessagefilter.SYSTEM_GENERAL)
 
 ---
 ## EnableDevCommands
-EnableDevCommands()
+EnableDevCommands is <a href="#client-packets">Client Packet</a>
++ EnableDevCommands()
 
 ---
 ## EnteredWaypoint
-EnteredWaypoint(currentMapId, gameContextId, mapWaypointInfoList, tempWormholes, waypointTypeId, currentWaypointId = None)
+EnteredWaypoint is <a href="#client-packets">Client Packet</a>
++ EnteredWaypoint(currentMapId, gameContextId, mapWaypointInfoList, tempWormholes, waypointTypeId, currentWaypointId = None)
 
 ---
 ## ExitedWaypoint
-ExitedWaypoint()
+ExitedWaypoint is <a href="#client-packets">Client Packet</a>
++ ExitedWaypoint()
 
 ---
 ## FatalError
-FatalError(msgId, args = { })
+FatalError is <a href="#client-packets">Client Packet</a>
++ FatalError(msgId, args = { })
 
 ---
 ## GeneratedCharacterName
-GeneratedCharacterName(name)
+GeneratedCharacterName is <a href="#client-packets">Client Packet</a>
++ GeneratedCharacterName(name)
 
 ---
 ## GeneratedFamilyName
-GeneratedFamilyName(name)
+GeneratedFamilyName is <a href="#client-packets">Client Packet</a>
++ GeneratedFamilyName(name)
 
 ---
 ## GmGotoMapAck
-GmGotoMapAck(mapList)
+GmGotoMapAck is <a href="#client-packets">Client Packet</a>
++ GmGotoMapAck(mapList)
 
 ---
 ## GmGotoStartGroupAck
-GmGotoStartGroupAck(startGroups)
+GmGotoStartGroupAck is <a href="#client-packets">Client Packet</a>
++ GmGotoStartGroupAck(startGroups)
 
 ---
 ## GmKillMapAck
-GmKillMapAck(mapList)
+GmKillMapAck is <a href="#client-packets">Client Packet</a>
++ GmKillMapAck(mapList)
 
 ---
 ## GmShowUserMissionsAck
-GmShowUserMissionsAck(userId, displayName, missionInfo)
+GmShowUserMissionsAck is <a href="#client-packets">Client Packet</a>
++ GmShowUserMissionsAck(userId, displayName, missionInfo)
 
 ---
 ## GotLoot
-GotLoot(creatureEntityId, entityClassIdList, moneyAmount, creditType = _credittype.FUND)
+GotLoot is <a href="#client-packets">Client Packet</a>
++ GotLoot(creatureEntityId, entityClassIdList, moneyAmount, creditType = _credittype.FUND)
 
 ---
 ## InventoryDisabled
-InventoryDisabled(bDisabled)
+InventoryDisabled is <a href="#client-packets">Client Packet</a>
++ InventoryDisabled(bDisabled)
 
 ---
 ## LogoutTimeRemaining
-LogoutTimeRemaining(timeRemaining)
+LogoutTimeRemaining is <a href="#client-packets">Client Packet</a>
++ LogoutTimeRemaining(timeRemaining)
 
 ---
 ## NonFatalError
-NonFatalError(msgId, args = { })
+NonFatalError is <a href="#client-packets">Client Packet</a>
++ NonFatalError(msgId, args = { })
 
 ---
 ## Notification
-Notification(notificationId, notificationArgs)
+Notification is <a href="#client-packets">Client Packet</a>
++ Notification(notificationId, notificationArgs)
 
 ---
 ## PlayTutorialAudio
-PlayTutorialAudio(audioSetId)
+PlayTutorialAudio is <a href="#client-packets">Client Packet</a>
++ PlayTutorialAudio(audioSetId)
 
 ---
 ## PreWonkavate
-PreWonkavate(wonkType)
+PreWonkavate is <a href="#client-packets">Client Packet</a>
++ PreWonkavate(wonkType)
 
 ---
 ## QAGiveMissionAck
-QAGiveMissionAck(missionList)
+QAGiveMissionAck is <a href="#client-packets">Client Packet</a>
++ QAGiveMissionAck(missionList)
 
 ---
 ## RequestMovementBlock
-RequestMovementBlock()
+RequestMovementBlock is <a href="#client-packets">Client Packet</a>
++ RequestMovementBlock()
 
 ---
 ## ReviveRequestInfo
-ReviveRequestInfo(reviveInfoTuple)
+ReviveRequestInfo is <a href="#client-packets">Client Packet</a>
++ ReviveRequestInfo(reviveInfoTuple)
 
 ---
 ## RunCameraScript
-RunCameraScript(scriptId)
+RunCameraScript is <a href="#client-packets">Client Packet</a>
++ RunCameraScript(scriptId)
 
 ---
 ## SalaryPaid
-SalaryPaid(salaryAmount)
+ServerCollisionData is <a href="#client-packets">Client Packet</a>
++ SalaryPaid(salaryAmount)
 
 ---
 ## ServerCollisionData
-ServerCollisionData(collisionData)
+ServerCollisionData is <a href="#client-packets">Client Packet</a>
++ ServerCollisionData(collisionData)
 
 ---
 ## ServerPerformanceMetrics
-ServerPerformanceMetrics(avgLoopsPerSecond, peakLoopMs)
+ServerPerformanceMetrics is <a href="#client-packets">Client Packet</a>
++ ServerPerformanceMetrics(avgLoopsPerSecond, peakLoopMs)
 
 ---
 ## SetControlledActorId
-SetControlledActorId(actorId)
+SetControlledActorId is <a href="#client-packets">Client Packet</a>
++ SetControlledActorId(actorId)
 
 ---
 ## SetCurrentContextId
-SetCurrentContextId(contextId)
+SetCurrentContextId is <a href="#client-packets">Client Packet</a>
++ SetCurrentContextId(contextId)
 
 ---
 ## SetIsContextOwner
-SetIsContextOwner(isOwner)
+SetIsContextOwner is <a href="#client-packets">Client Packet</a>
++ SetIsContextOwner(isOwner)
 
 ---
 ## SetIsGM
-SetIsGM(isGM)
+SetIsGM is <a href="#client-packets">Client Packet</a>
++ SetIsGM(isGM)
 
 ---
 ## SetKillStreak
-SetKillStreak(count)
+SetKillStreak is <a href="#client-packets">Client Packet</a>
++ SetKillStreak(count)
 
 ---
 ## StartTrackingScriptableClientEvent
-StartTrackingScriptableClientEvent(eventId)
+StartTrackingScriptableClientEvent is <a href="#client-packets">Client Packet</a>
++ StartTrackingScriptableClientEvent(eventId)
 
 ---
 ## StopTrackingScriptableClientEvent
-StopTrackingScriptableClientEvent(eventId)
+StopTrackingScriptableClientEvent is <a href="#client-packets">Client Packet</a>
++ StopTrackingScriptableClientEvent(eventId)
 
 ---
 ## UnrequestMovementBlock
-UnrequestMovementBlock()
+UnrequestMovementBlock is <a href="#client-packets">Client Packet</a>
++ UnrequestMovementBlock()
 
 ---
 ## UpdatePhysicalEntity
-UpdatePhysicalEntity(entityId, entityData)
+UpdatePhysicalEntity is <a href="#client-packets">Client Packet</a>
++ UpdatePhysicalEntity(entityId, entityData)
 
 ---
 ## UserCreationFailed
-UserCreationFailed(errorCode)
+UserCreationFailed is <a href="#client-packets">Client Packet</a>
++ UserCreationFailed(errorCode)
 
 ---
 ## UserOptions
-UserOptions(optionsList)
+UserOptions is <a href="#client-packets">Client Packet</a>
++ UserOptions(optionsList)
 
 ***
 
