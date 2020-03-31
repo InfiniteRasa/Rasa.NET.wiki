@@ -3,12 +3,13 @@ Game packets are sent and received inside Protocol Packets, namely:
 * CallServerMethodMessage: Client to server communication
 
 The packets contain a marshalled python object: a tuple with the actual data inside that.
-
+# Packet Groups
 <table>
 <tr><th>Packet groups</th></tr>
 <tr><td><a href="#character-selection">Character Selection</a></td></tr>
 <tr><td><a href="#entering-the-world">Entering the world</a></td></tr>
 <tr><td><a href="#client-packets">Client Packets</a></td></tr>
+<tr><td><a href="#communicator-packets">Communicator Packets</a></td></tr>
 </table>
 
 ***
@@ -100,7 +101,8 @@ These packets are responsible to enter the selected character into the world.
 ***
 
 # Client Packets
-These packets are client methods
+<a href="#packet-groups"><< Back to Packet Groups</a>
++ These packets are client methods
 <table>
 <tr>
 <th>Packets</th>
@@ -275,25 +277,8 @@ ChooseInstanceList is <a href="#client-packets">Client Packet</a>
 </tr>
 <tr>
 <td>instances</td>
-<td>list<a href="#instances">(instances)</a></td>
-<td>List of instances.</td>
-</tr>
-</table>
-
-###### Instances
-<table>
-<tr>
-<th colspan="3">Instance(instanceId)</th>
-</tr>
-<tr>
-<th>Field name</th>
-<th>Type</th>
-<th>Description</th>
-</tr>
-<tr>
-<td>instanceId</td>
-<td>int</td>
-<td>Id of instance.</td>
+<td>list of int's</td>
+<td>List of instances id's.</td>
 </tr>
 </table>
 
@@ -327,8 +312,8 @@ Recv_ + methodName before calling it on the entity.
 </tr>
 <tr>
 <td>entityData</td>
-<td>list</td>
-<td>List of entity data.These packets will be called on the newly created entity. It behaves the same as if we've sent them separately. Order matters</td>
+<td>list<a href="#entitydata">(EntityData)</a></td>
+<td>List of entityData structure's. These packets will be called on the newly created entity. It behaves the same as if we've sent them separately. Order matters</td>
 </tr>
 </table>
 
@@ -579,6 +564,177 @@ UserCreationFailed is <a href="#client-packets">Client Packet</a>
 ## UserOptions
 UserOptions is <a href="#client-packets">Client Packet</a>
 + UserOptions(optionsList)
+
+***
+
+# Communicator packets
+<a href="#packet-groups"><< Back to Packet Groups</a>
++ The communicator is that part of the client in charge of the chat messages.
+<table>
+<tr>
+<th>Packets</th>
+</tr>
+<tr><td><a href="#addfriendack"><AddFriendAck</a></td></tr>
+<tr><td><a href="#addignoreack">AddIgnoreAck</a></td></tr>
+<tr><td><a href="#adminmessage">AdminMessage</a></td></tr>
+<tr><td><a href="#channelchat">ChannelChat</a></td></tr>
+<tr><td><a href="#chatchanneljoined">ChatChannelJoined</a></td></tr>
+<tr><td><a href="#chatchannelleft">ChatChannelLeft</a></td></tr>
+<tr><td><a href="#clanchat">ClanChat</a></td></tr>
+<tr><td><a href="#clanleaderschat">ClanLeadersChat</a></td></tr>
+<tr><td><a href="#displayclientmessage">DisplayClientMessage</a></td></tr>
+<tr><td><a href="#emote">Emote</a></td></tr>
+<tr><td><a href="#friendlist">FriendList</a></td></tr>
+<tr><td><a href="#ignorelist">IgnoreList</a></td></tr>
+<tr><td><a href="#loginok">LoginOk</a></td></tr>
+<tr><td><a href="#partychat">PartyChat</a></td></tr>
+<tr><td><a href="#playercountack">PlayerCountAck</a></td></tr>
+<tr><td><a href="#playerlogin">PlayerLogin</a></td></tr>
+<tr><td><a href="#playerlogout">PlayerLogout</a></td></tr>
+<tr><td><a href="#previewmotd">PreviewMOTD</a></td></tr>
+<tr><td><a href="#radialchat">RadialChat</a></td></tr>
+<tr><td><a href="#removeignoreack">RemoveIgnoreAck</a></td></tr>
+<tr><td><a href="#removefriendack">RemoveFriendAck</a></td></tr>
+<tr><td><a href="#sendmotd">SendMOTD</a></td></tr>
+<tr><td><a href="#shout">Shout</a></td></tr>
+<tr><td><a href="#systemmessage">SystemMessage</a></td></tr>
+<tr><td><a href="#whisper">Whisper</a></td></tr>
+<tr><td><a href="#whisperack">WhisperAck</a></td></tr>
+<tr><td><a href="#whisperfailack">WhisperFailAck</a></td></tr>
+<tr><td><a href="#whisperself">WhisperSelf</a></td></tr>
+<tr><td><a href="#whoack">WhoAck</a></td></tr>
+<tr><td><a href="#whofailack">WhoFailAck</a></td></tr>
+</table>
+
+---
+
+## AddFriendAck
+AddFriendAck is <a href="#communicator-packets">Communicator Packet</a>
++ Informs the client is new friend added successfuly or not
+<table>
+<tr>
+<th colspan="3">AddFriendAck(friendName, success)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>friendName</td>
+<td>string</td>
+<td>Name of new friend</td>
+</tr>
+<tr>
+<td>success</td>
+<td>bool</td>
+<td>Add friend true or false</td>
+</tr>
+</table>
+
+---
+
+## AdminMessage
+AdminMessage is <a href="#communicator-packets">Communicator Packet</a>
++ info => ToDo
+<table>
+<tr>
+<th colspan="3">AdminMessage(msg, filterId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>msg</td>
+<td>string</td>
+<td>Text message from user.</td>
+</tr>
+<tr>
+<td>filterId</td>
+<td>int</td>
+<td>Id of message filter.</td>
+</tr>
+</table>
+
+
+---
+
+## ChannelChat
+ChannelChat is <a href="#communicator-packets">Communicator Packet</a>
++ info => ToDo
+<table>
+<tr>
+<th colspan="3">ChannelChat(sender, channelInfo, msg)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>sender</td>
+<td>string</td>
+<td>Player name.</td>
+</tr>
+<tr>
+<td>channelInfo</td>
+<td>list of int's</td>
+<td><a href="#channelinfo">ChannelInfo</a></td>
+</tr>
+<tr>
+<td>filterId</td>
+<td>int</td>
+<td>Id of message filter.</td>
+</tr>
+</table>
+
+###### ChannelInfo
+<table>
+<tr>
+<th>ChannelInfo[0] = ChannelId</th>
+<tr/>
+<tr>
+<th>ChannelInfo[1] = MapEntityId</th>
+<tr/>
+<tr>
+<th>ChannelInfo[2] = MapContextId</th>
+<tr/>
+</table>
+
+---
+
+## ChatChannelJoined
+ChatChannelJoined is <a href="#communicator-packets">Communicator Packet</a>
++ info => ToDo
+
++ note: Cliend doesn't use mapEntityId, so send NoneStruct insted.
+<table>
+<tr>
+<th colspan="3">ChatChannelJoined(channelId, mapEntityId = None, gameContextId = None)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>channelId</td>
+<td>int</td>
+<td>Player name.</td>
+</tr>
+<tr>
+<td>mapEntityId</td>
+<td>int</td>
+<td></td>
+</tr>
+<tr>
+<td>gameContextId</td>
+<td>int</td>
+<td>Id of message filter.</td>
+</tr>
+</table>
 
 ***
 
