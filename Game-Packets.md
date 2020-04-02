@@ -1021,7 +1021,7 @@ BeginCharacterSelection is <a href="#client-packets">Client Packet</a> and used 
 <td>The ids of the races that are enabled, so characters can be created with those races.</td>
 </tr>
 <tr>
-<td>canSkipBootcamp </td>
+<td><a href="https://github.com/InfiniteRasa/Rasa.NET/wiki/Game-DB-Tables#account">canSkipBootcamp</a></td>
 <td>bool</td>
 <td>The bootcamp can be skipped.</td>
 </tr>
