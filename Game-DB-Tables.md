@@ -66,7 +66,7 @@ This table stores the account-wide information. It doesn't store authentication 
 <td>The last selected slot int he character selection.</td>
 </tr>
 <tr>
-<td><div id="account-table-canskipbootcamp" style="color: red;"></div>can_skip_bootcamp</td>
+<td>can_skip_bootcamp</td>
 <td>BIT(1)</td>
 <td>Can skip bootcamp flag.</td>
 </tr>
