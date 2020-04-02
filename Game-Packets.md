@@ -1001,7 +1001,7 @@ BeginCharacterSelection is <a href="#client-packets">Client Packet</a> and used 
 <th>Description</th>
 </tr>
 <tr>
-<td>familyName</td>
+<td><a href="https://github.com/InfiniteRasa/Rasa.NET/wiki/Game-DB-Tables#account">familyName</a></td>
 <td>string</td>
 <td>The family name that is associated with the account.</td>
 </tr>
@@ -1011,7 +1011,7 @@ BeginCharacterSelection is <a href="#client-packets">Client Packet</a> and used 
 <td>True, if there are characters already for this account.</td>
 </tr>
 <tr>
-<td>userId</td>
+<td><a href="https://github.com/InfiniteRasa/Rasa.NET/wiki/Game-DB-Tables#account">userId</a></td>
 <td>int</td>
 <td>The account id of the user.</td>
 </tr>
