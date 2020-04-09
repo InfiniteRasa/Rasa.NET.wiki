@@ -16,12 +16,14 @@ The packets contain a marshalled python object: a tuple with the actual data ins
 <tr><td><a href="#clan-packets">Clan Packets</a></td></tr>
 <tr><td><a href="#client-packets">Client Packets</a></td></tr>
 <tr><td><a href="#communicator-packets">Communicator Packets</a></td></tr>
+<tr><td><a href="#mapstate-packets">MapState Packets</a></td></tr>
+<tr><td><a href="#missionlog-packets">MissionLog Packets</a></td></tr>
 </table>
 
 ***
 
 # Character selection
-<a href="#Packet-groups-by-usage"><< Back to Packet groups by usage</a>
+[<< Back to Packet groups by usage](#Packet-groups-by-usage)
 + The character selection if the first step in logging in to the game, after the client authenticated itself.
 <table>
 <tr>
@@ -30,7 +32,7 @@ The packets contain a marshalled python object: a tuple with the actual data ins
 <tr><td><a href="#begincharacterselection">BeginCharacterSelection</a></td></tr>
 <tr><td><a href="#charactercreatesuccess">CharacterCreateSuccess</a></td></tr>
 <tr><td><a href="#characterdeletesuccess">CharacterDeleteSuccess</a></td></tr>
-<tr><td><a href="#characterinfo"><span style="color:red">CharacterInfo</span></a></td></tr>
+<tr><td><a href="#characterinfo"><font color="red">CharacterInfo</font></a></td></tr>
 <tr><td><a href="#createphysicalentity">CreatePhysicalEntity</a></td></tr>
 <tr><td><a href="#deletecharacterfailed">DeleteCharacterFailed</a></td></tr>
 <tr><td><a href="#generatedcharactername">GeneratedCharacterName</a></td></tr>
@@ -41,7 +43,7 @@ The packets contain a marshalled python object: a tuple with the actual data ins
 ***
 
 # Entering the world
-<a href="#Packet-groups-by-usage"><< Back to Packet groups by usage</a>
+[<< Back to Packet groups by usage](#Packet-groups-by-usage)
 + These packets are responsible to enter the selected character into the world.
 <table>
 <tr>
@@ -49,13 +51,13 @@ The packets contain a marshalled python object: a tuple with the actual data ins
 </tr>
 <tr><td><a href="#prewonkavate">PreWonkavate</a></td></tr>
 <tr><td><a href="#setisgm">SetIsGM</a></td></tr>
-<tr><td><a href="#wonkavate"><span style="color:red">Wonkavate</span></a></td></tr>
+<tr><td><a href="#wonkavate"><font color ="red">Wonkavate</font></a></td></tr>
 </table>
 
 ***
 
 # AuctionHouse Packets
-<a href="#Packet-groups-by-origin"><< Back to Packet groups by origin</a>
+[<< Back to Packet groups by origin](#Packet-groups-by-origin)
 + These packets are used in AuctionHouse 
 
 <table>
@@ -79,7 +81,7 @@ The packets contain a marshalled python object: a tuple with the actual data ins
 ---
 
 ## AuctionBuyoutFailed
-AuctionBuyoutFailed is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
+AuctionBuyoutFailed is [AuctionHuose Packet](#auctionhouse-packets)
 + Inform the client that auction buyout faild for some reason.
 <table>
 <tr>
@@ -105,7 +107,7 @@ AuctionBuyoutFailed is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
 ---
 
 ## AuctionBuyoutSuccess
-AuctionBuyoutFailed is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
+AuctionBuyoutFailed is [AuctionHuose Packet](#auctionhouse-packets)
 + Inform the client that auction buyout was successful.
 <table>
 <tr>
@@ -127,7 +129,7 @@ AuctionBuyoutFailed is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
 ---
 
 ## AuctionCreationFailed
-AuctionBuyoutFailed is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
+AuctionBuyoutFailed is [AuctionHuose Packet](#auctionhouse-packets)
 + Inform the client that auction creation was faild for some reason.
 <table>
 <tr>
@@ -152,7 +154,7 @@ AuctionBuyoutFailed is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
 ---
 
 ## AuctionCreationSuccess(itemId)
-AuctionBuyoutFailed is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
+AuctionBuyoutFailed is [AuctionHuose Packet](#auctionhouse-packets)
 + Inform the client that auction creation was successful.
 <table>
 <tr>
@@ -173,7 +175,7 @@ AuctionBuyoutFailed is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
 ---
 
 ## AuctionExpired
-AuctionExpired is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
+AuctionExpired is [AuctionHuose Packet](#auctionhouse-packets)
 + Inform the client that auction expired.
 <table>
 <tr>
@@ -194,7 +196,7 @@ AuctionExpired is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
 ---
 
 ## AuctionSold
-AuctionSold is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
+AuctionSold is [AuctionHuose Packet](#auctionhouse-packets)
 + Inform the client that auctioned item was sold.
 <table>
 <tr>
@@ -220,10 +222,10 @@ AuctionSold is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
 ---
 
 ## AuctionStatusFailed
-AuctionStatusFailed is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
+AuctionStatusFailed is [AuctionHuose Packet](#auctionhouse-packets)
 + Inform the client that auctioned item was sold.
 
-+ <span style="color:red"><b>note: This methos is emtpy on client side, so we dont need to use it.</b></span>
++ <font color="red"><b>note: This methos is emtpy on client side, so we dont need to use it.</b></font>
 <table>
 <tr>
 <th colspan="3">AuctionStatusFailed(playerMessageId)</th>
@@ -243,7 +245,7 @@ AuctionStatusFailed is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
 ---
 
 ## AuctionStatusSuccess
-AuctionStatusSuccess is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
+AuctionStatusSuccess is [AuctionHuose Packet](#auctionhouse-packets)
 + Inform the client that item or item's was successfuly auctioneted.
 <table>
 <tr>
@@ -256,7 +258,7 @@ AuctionStatusSuccess is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
 </tr>
 <tr>
 <td>itemList</td>
-<td><span style="color:red"><b>ToDo</b></span></td>
+<td><font color ="red"><b>ToDo</b></font></td>
 <td>Unknown.</td>
 </tr>
 </table>
@@ -264,7 +266,7 @@ AuctionStatusSuccess is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
 ---
 
 ## CancelAuctionFailed
-CancelAuctionFailed is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
+CancelAuctionFailed is [AuctionHuose Packet](#auctionhouse-packets)
 + Inform the client that auction of auctioned item faild to be canceled for some reason.
 <table>
 <tr>
@@ -289,7 +291,7 @@ CancelAuctionFailed is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
 ---
 
 ## CancelAuctionSuccess
-CancelAuctionSuccess is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
+CancelAuctionSuccess is [AuctionHuose Packet](#auctionhouse-packets)
 + Inform the client that auction of auctioned item was canceled successful.
 <table>
 <tr>
@@ -310,7 +312,7 @@ CancelAuctionSuccess is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
 ---
 
 ## QueryFailed
-QueryFailed is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
+QueryFailed is [AuctionHuose Packet](#auctionhouse-packets)
 + Inform the client that search for auctioned items faild for some reason.
 <table>
 <tr>
@@ -331,7 +333,7 @@ QueryFailed is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
 ---
 
 ## QuerySuccess
-QuerySuccess is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
+QuerySuccess is [AuctionHuose Packet](#auctionhouse-packets)
 + Inform the client that search for auctioned items was successful.
 <table>
 <tr>
@@ -344,7 +346,7 @@ QuerySuccess is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
 </tr>
 <tr>
 <td>dataList</td>
-<td><span style="color:red"><b>ToDo</b></span></td>
+<td><font color="red"><b>ToDo</b></font></td>
 <td>Unknown.</td>
 </tr>
 </table>
@@ -352,7 +354,7 @@ QuerySuccess is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
 ***
 
 # Clan Packets
-<a href="#Packet-groups-by-origin"><< Back to Packet groups by origin</a>
+[<< Back to Packet groups by origin](#Packet-groups-by-origin)
 + These packets are used in clan manager.
 <table>
 <tr>
@@ -378,7 +380,7 @@ QuerySuccess is <a href="#auctionhouse-packets">AuctionHouse Packet</a>
 ---
 
 ## ClanCreated
-ClanCreated is <a href="#clan-packets">Clan Packet</a>
+ClanCreated is [Clan Packet](#clan-packets)
 + Inform the client that new clan is created, and client set the default rank titles for a clan.
 <table>
 <tr>
@@ -399,7 +401,7 @@ ClanCreated is <a href="#clan-packets">Clan Packet</a>
 ---
 
 ## ClanDeleted
-ClanDeleted is <a href="#clan-packets">Clan Packet</a>
+ClanDeleted is <[Clan Packet](#clan-packets)
 + Inform the client that clan is disbanded and does not inform players.
 <table>
 <tr>
@@ -420,7 +422,7 @@ ClanDeleted is <a href="#clan-packets">Clan Packet</a>
 ---
 
 ## ClanDisbanded
-ClanDisbanded is <a href="#clan-packets">Clan Packet</a>
+ClanDisbanded is [Clan Packet](#clan-packets)
 + Inform the client that clan is disbanded, shows a message in the players chat and updates the clan UI
 <table>
 <tr>
@@ -441,7 +443,7 @@ ClanDisbanded is <a href="#clan-packets">Clan Packet</a>
 ---
 
 ## ClanMembersRosterBegin
-ClanMembersRosterBegin is <a href="#clan-packets">Clan Packet</a>
+ClanMembersRosterBegin is [Clan Packet](#clan-packets)
 + Inform the client that clan members roster started, and client wait for <a href="#setclanmemberdata">SetClanMemberData</a>
 for every clan member. After packets are sended for every clan member we call <a href="#clanmembersrosterend">ClanMembersRosterEnd</a> packet
 <table>
@@ -463,7 +465,7 @@ for every clan member. After packets are sended for every clan member we call <a
 ---
 
 ## ClanMembersRosterEnd
-ClanMembersRosterEnd is <a href="#clan-packets">Clan Packet</a>
+ClanMembersRosterEnd is [Clan Packet](#clan-packets)
 + Inform the client that <a href="#setclanmemberdata">SetClanMemberData</a> is sent for every clan member and end the list.
 <table>
 <tr>
@@ -484,7 +486,7 @@ ClanMembersRosterEnd is <a href="#clan-packets">Clan Packet</a>
 ---
 
 ## DisplayClanLeaderInfo
-DisplayClanLeaderInfo is <a href="#clan-packets">Clan Packet</a>
+DisplayClanLeaderInfo is [Clan Packet](#clan-packets)
 + Inform the client to set data about clan leader
 <table>
 <tr>
@@ -506,7 +508,7 @@ DisplayClanLeaderInfo is <a href="#clan-packets">Clan Packet</a>
 <td>Name of the clan leader</td>
 </tr>
 <tr>
-<td>sData</td>
+<td>sdata</td>
 <td>structure</td>
 <td><a href="#clanmemberdata">ClanMemberData</a></td>
 </tr>
@@ -515,7 +517,7 @@ DisplayClanLeaderInfo is <a href="#clan-packets">Clan Packet</a>
 ---
 
 ## DisplayClanMemberInfo
-DisplayClanMemberInfo is <a href="#clan-packets">Clan Packet</a>
+DisplayClanMemberInfo is [Clan Packet](#clan-packets)
 + Inform the client to set data about clan member.
 <table>
 <tr>
@@ -537,7 +539,7 @@ DisplayClanMemberInfo is <a href="#clan-packets">Clan Packet</a>
 <td>Name of the clan leader</td>
 </tr>
 <tr>
-<td>sData</td>
+<td>sdata</td>
 <td>structure</td>
 <td><a href="#clanmemberdata">ClanMemberData</a></td>
 </tr>
@@ -546,7 +548,7 @@ DisplayClanMemberInfo is <a href="#clan-packets">Clan Packet</a>
 ---
 
 ## DisplayClanMemberInfoHeader
-DisplayClanMemberInfoHeader is <a href="#clan-packets">Clan Packet</a>
+DisplayClanMemberInfoHeader is [Clan Packet](#clan-packets)
 + Inform the client to send chat message about user clan name and id
 <table>
 <tr>
@@ -572,7 +574,7 @@ DisplayClanMemberInfoHeader is <a href="#clan-packets">Clan Packet</a>
 ---
 
 ## DisplayClanMessage
-DisplayClanMessage is <a href="#clan-packets">Clan Packet</a>
+DisplayClanMessage is [Clan Packet](#clan-packets)
 + Inform the client to send chat message about user clan name and id
 <table>
 <tr>
@@ -590,7 +592,7 @@ DisplayClanMessage is <a href="#clan-packets">Clan Packet</a>
 </tr>
 <tr>
 <td>args</td>
-<td>dictonary< string, string></td>
+<td>dictionary< string, string></td>
 <td>Dictionary of string key value pair</td>
 </tr>
 </table>
@@ -598,7 +600,7 @@ DisplayClanMessage is <a href="#clan-packets">Clan Packet</a>
 ---
 
 ## GetPvPClanStatus
-GetPvPClanStatus is <a href="#clan-packets">Clan Packet</a>
+GetPvPClanStatus is [Clan Packet](#clan-packets)
 + Inform the client how much time has passed since player left last pvp clan.
 <table>
 <tr>
@@ -624,7 +626,7 @@ GetPvPClanStatus is <a href="#clan-packets">Clan Packet</a>
 ---
 
 ## InviteToClan
-InviteToClan is <a href="#clan-packets">Clan Packet</a>
+InviteToClan is [Clan Packet](#clan-packets)
 + Inform the client that player is invited to new clan.
 <table>
 <tr>
@@ -687,7 +689,7 @@ InviteToClan is <a href="#clan-packets">Clan Packet</a>
 ---
 
 ## PlayerJoinedClan
-PlayerJoinedClan is <a href="#clan-packets">Clan Packet</a>
+PlayerJoinedClan is [Clan Packet](#clan-packets)
 + Inform the client that player joined clan.
 <table>
 <tr>
@@ -713,7 +715,7 @@ PlayerJoinedClan is <a href="#clan-packets">Clan Packet</a>
 ---
 
 ## PlayerLeftClan
-PlayerLeftClan is <a href="#clan-packets">Clan Packet</a>
+PlayerLeftClan is [Clan Packet](#clan-packets)
 + Inform the client that player left clan or was kicked from clan.
 <table>
 <tr>
@@ -754,7 +756,7 @@ PlayerLeftClan is <a href="#clan-packets">Clan Packet</a>
 ---
 
 ## SetClanData
-SetClanData is <a href="#clan-packets">Clan Packet</a>
+SetClanData is [Clan Packet](#clan-packets)
 + Inform the client about data releate to clan.
 <table>
 <tr>
@@ -771,7 +773,7 @@ SetClanData is <a href="#clan-packets">Clan Packet</a>
 <td>CharacterId of player</td>
 </tr>
 <tr>
-<td>sData</td>
+<td>sdata</td>
 <td><a href="#clandata">ClanData</a></td>
 <td>ClanData structure.</td>
 </tr>
@@ -812,7 +814,7 @@ SetClanData is <a href="#clan-packets">Clan Packet</a>
 ---
 
 ## SetClanMemberData
-SetClanMemberData is <a href="#clan-packets">Clan Packet</a>
+SetClanMemberData is [Clan Packet](#clan-packets)
 + Inform the client about data releate to clan member.
 <table>
 <tr>
@@ -829,7 +831,7 @@ SetClanMemberData is <a href="#clan-packets">Clan Packet</a>
 <td>CharacterId of player</td>
 </tr>
 <tr>
-<td>sData</td>
+<td>sdata</td>
 <td><a href="#clanmemberdata">ClanMemberData</a></td>
 <td>ClanMemberData structure.</td>
 </tr>
@@ -903,7 +905,7 @@ SetClanMemberData is <a href="#clan-packets">Clan Packet</a>
 </table>
 
 # Client Packets
-<a href="#Packet-groups-by-origin"><< Back to Packet groups by origin</a>
+[<< Back to Packet groups by origin](#Packet-groups-by-origin)
 + These packets are client methods
 <table>
 <tr>
@@ -967,7 +969,7 @@ SetClanMemberData is <a href="#clan-packets">Clan Packet</a>
 ---
 
 ## AckPing
-AckPing is <a href="#client-packets">Client Packet</a>
+AckPing is [Client Packet](#client-packets)
 + Measures ping between client and server
 <table>
 <tr>
@@ -988,7 +990,7 @@ AckPing is <a href="#client-packets">Client Packet</a>
 ---
 
 ## BeginCharacterSelection
-BeginCharacterSelection is <a href="#client-packets">Client Packet</a> and used in <a href="#character-selection">Character Selection</a>
+BeginCharacterSelection is [Client Packet](#client-packets) and used in [Character Selection](#character-selection)
 + Transitions the client to the character selection screen after authentication.
 <table>
 <tr>
@@ -1021,7 +1023,7 @@ BeginCharacterSelection is <a href="#client-packets">Client Packet</a> and used 
 <td>The ids of the races that are enabled, so characters can be created with those races.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/InfiniteRasa/Rasa.NET/wiki/Game-DB-Tables#account">canSkipBootcamp</a></td>
+<td> [setup guide](Game-DB-Tables#dev-copiable-empty-table-for-database)</td>
 <td>bool</td>
 <td>The bootcamp can be skipped.</td>
 </tr>
@@ -1030,7 +1032,7 @@ BeginCharacterSelection is <a href="#client-packets">Client Packet</a> and used 
 ---
 
 ## BeginTeleport
-BeginTeleport is <a href="#client-packets">Client Packet</a>
+BeginTeleport is [Client Packet](#client-packets)
 + Inform the client that character teleportation sequence is started
 <table>
 <tr>
@@ -1042,9 +1044,8 @@ BeginTeleport is <a href="#client-packets">Client Packet</a>
 </table>
 
 ---
-
 ## CharacterCreateSuccess
-CharacterCreateSuccess is <a href="#client-packets">Client Packet</a> and used in <a href="#character-selection">Character Selection</a>
+CharacterCreateSuccess is [Client Packet](#client-packets) and used in [Character Selection](#character-selection)
 + Confirm that character was created successfully
 <table>
 <tr>
@@ -1071,7 +1072,7 @@ CharacterCreateSuccess is <a href="#client-packets">Client Packet</a> and used i
 
 
 ## CharacterDeleteSuccess
-CharacterDeleteSuccess is <a href="#client-packets">Client Packet</a> and used in <a href="#character-selection">Character Selection</a>
+CharacterDeleteSuccess is [Client Packet](#client-packets) and used in [Character Selection](#character-selection)
 + Inform the client does account still have character's or not
 <table>
 <tr>
@@ -1092,7 +1093,7 @@ CharacterDeleteSuccess is <a href="#client-packets">Client Packet</a> and used i
 ---
 
 ## CharacterOptions
-CharacterOptions is <a href="#client-packets">Client Packet</a>
+CharacterOptions is [Client Packet](#client-packets)
 + Inform the client about character saved options
 <table>
 <tr>
@@ -1135,7 +1136,7 @@ CharacterOptions is <a href="#client-packets">Client Packet</a>
 ---
 
 ## ChooseInstanceList
-ChooseInstanceList is <a href="#client-packets">Client Packet</a>
+ChooseInstanceList is [Client Packet](#client-packets)
 + Inform the client about available instances
 <table>
 <tr>
@@ -1156,7 +1157,7 @@ ChooseInstanceList is <a href="#client-packets">Client Packet</a>
 ---
 
 ## CreatePhysicalEntity
-CreatePhysicalEntity is <a href="#client-packets">Client Packet</a> and used in <a href="#character-selection">Character Selection</a>
+CreatePhysicalEntity is [Client Packet](#client-packets) and used in [Character Selection](#character-selection)
 + Informs the client to create a physical entity using the given information.
 The entityId and classId parameters are required for the client entity
 manager's CreateEntity method.  The entityData parameter is a list of tuples
@@ -1173,8 +1174,8 @@ Recv_ + methodName before calling it on the entity.
 </tr>
 <tr>
 <td>entityId</td>
-<td>int</td>
-<td>Unique Id generated by server.</td>
+<td>ulong</td>
+<td>Unique Id generated by server for every entity in game.</td>
 </tr>
 <tr>
 <td>classId</td>
@@ -1211,142 +1212,731 @@ Recv_ + methodName before calling it on the entity.
 </table>
 
 ---
+
 ## CustomizationChoices
-CustomizationChoices is <a href="#client-packets">Client Packet</a>
-+ CustomizationChoices(entityId, choices)
+CustomizationChoices is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">CustomizationChoices(entityId, choices)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>entityId</td>
+<td>ulong</td>
+<td>Unique id generated by server for every entity in game.</td>
+</tr>
+<tr>
+<td>choices</td>
+<td>ToDo</td>
+<td>Unknown</td>
+</tr>
+</table>
 
 ---
+
 ## DeleteCharacterFailed
-DeleteCharacterFailed is <a href="#client-packets">Client Packet</a> and used in <a href="#character-selection">Character Selection</a>
-+ DeleteCharacterFailed()
+DeleteCharacterFailed is [Client Packet](#client-packets) and used in [Character Selection](#character-selection)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">DeleteCharacterFailed()</th>
+</tr>
+<tr>
+<th colspan="3">0 arguments</th>
+</tr>
+</table>
 
 ---
+
 ## DestroyPhysicalEntity
-DestroyPhysicalEntity is <a href="#client-packets">Client Packet</a>
-+ DestroyPhysicalEntity(entityId)
+DestroyPhysicalEntity is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">DestroyPhysicalEntity(entityId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>entityId</td>
+<td>ulong</td>
+<td>Unique id generated by server for every entity in game.</td>
+</tr>
+</table>
 
 ---
+
 ## DevRQSWindow
-DevRQSWindow is <a href="#client-packets">Client Packet</a>
-+ DevRQSWindow()
+DevRQSWindow is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">DevRQSWindow()</th>
+</tr>
+<tr>
+<th colspan="3">0 arguments</th>
+</tr>
+</table>
 
 ---
+
 ## DevStartMapAck
-DevStartMapAck is <a href="#client-packets">Client Packet</a>
-+ DevStartMapAck(contextIdList)
+DevStartMapAck is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">DevStartMapAck(contextIdList)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>contextIdList</td>
+<td>list< int></td>
+<td>List of available mapContextId's.</td>
+</tr>
+</table>
 
 ---
+
 ## DisplayDestinationContextNotification
-DisplayDestinationContextNotification is <a href="#client-packets">Client Packet</a>
-+ DisplayDestinationContextNotification(contextID)
+DisplayDestinationContextNotification is [Client Packet](#client-packets)
+
++ info ToDo
+<table>
+<tr>
+<th colspan="3">DisplayDestinationContextNotification(contextId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>contextId</td>
+<td>int</td>
+<td>Id of destination mapContext</td>
+</tr>
+</table>
 
 ---
+
 ## DisplayMapErrors
-DisplayMapErrors is <a href="#client-packets">Client Packet</a>
-+ DisplayMapErrors(errorList)
+DisplayMapErrors is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">DisplayMapErrors(errorList)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>errorList</td>
+<td>list< string></td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
 
 ## DisplayPlayerNotification
-DisplayPlayerNotification is <a href="#client-packets">Client Packet</a>
-+ DisplayPlayerNotification(notificationTypeId, msgId, args = { })
+DisplayPlayerNotification is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">DisplayPlayerNotification(notificationTypeId, msgId, args = { })</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>notificationTypeId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>msgId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>args</td>
+<td>dictionary {string, string}</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## DisplayPlayerTutorialNotification
-DisplayPlayerTutorialNotification is <a href="#client-packets">Client Packet</a>
-+ DisplayPlayerTutorialNotification(tutorialId)
+DisplayPlayerTutorialNotification is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">DisplayPlayerTutorialNotification(tutorialId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>tutorialId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## DisplaySystemMessage
-DisplaySystemMessage is <a href="#client-packets">Client Packet</a>
-+ DisplaySystemMessage(msgId, args = { }, filterId = _clientmessagefilter.SYSTEM_GENERAL)
+DisplaySystemMessage is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">DisplaySystemMessage(msgId, args = { }, filterId = _clientmessagefilter.SYSTEM_GENERAL))</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>msgId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>args</td>
+<td>dictionary {string, string}</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>filterId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## EnableDevCommands
-EnableDevCommands is <a href="#client-packets">Client Packet</a>
-+ EnableDevCommands()
+EnableDevCommands is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">EnableDevCommands()</th>
+</tr>
+<tr>
+<th colspan="3">0 arguments</th>
+</tr>
+</table>
 
 ---
+
 ## EnteredWaypoint
-EnteredWaypoint is <a href="#client-packets">Client Packet</a>
-+ EnteredWaypoint(currentMapId, gameContextId, mapWaypointInfoList, tempWormholes, waypointTypeId, currentWaypointId = None)
+EnteredWaypoint is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">EnteredWaypoint(currentMapId, gameContextId, mapWaypointInfoList, tempWormholes, waypointTypeId, currentWaypointId = None)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>currentMapId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>gameContextId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>mapWaypointInfoList</td>
+<td>list< <a href="#mapwaypointinfo">MapWaypointInfo</a>></td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>tempWormholes</td>
+<td>list< <a href="#tempwormholes">TempWormholes</a>></td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>waypointTypeId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>currentWaypointId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+
+###### MapWaypointInfo
+<table>
+<tr>
+<th colspan="3">MapWaypointInfo(gameContextId, mapInstanceList, waypoints)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>gameContextId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>mapInstanceList</td>
+<td>list< int></td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>waypoints</td>
+<td>list< <a href="#waypoints">Waypoints</a>></td>
+<td>ToDo</td>
+</tr>
+</table>
+
+###### TempWormholes
+<table>
+<tr>
+<th colspan="3">TempWormholes(wormholeId, pos, ownername)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>wormholeId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>pos</td>
+<td>structure</td>
+<td><a href="#pos">Pos</a></td>
+</tr>
+<tr>
+<td>ownername</td>
+<td>string</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+###### Waypoints
+<table>
+<tr>
+<th colspan="3">Waypoints(waypointId, pos, contested)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>waypointId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>pos</td>
+<td>structure</td>
+<td><a href="#pos">Pos</a></td>
+</tr>
+<tr>
+<td>contested</td>
+<td>unknown</td>
+<td>ToDo: it's bool probobly</td>
+</tr>
+</table>
+
+###### Pos
+<table>
+<tr>
+<th colspan="3">Pos(x, y, z)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>x</td>
+<td>float</td>
+<td>X coordination</td>
+</tr>
+<tr>
+<td>y</td>
+<td>float</td>
+<td>Y coordination</td>
+</tr>
+<tr>
+<td>z</td>
+<td>float</td>
+<td>Z coordination</td>
+</tr>
+</table>
 
 ---
+
 ## ExitedWaypoint
-ExitedWaypoint is <a href="#client-packets">Client Packet</a>
-+ ExitedWaypoint()
+ExitedWaypoint is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">ExitedWaypoint()</th>
+</tr>
+<tr>
+<th colspan="3">0 arguments.</th>
+</tr>
+<tr>
+</table>
 
 ---
+
 ## FatalError
-FatalError is <a href="#client-packets">Client Packet</a>
-+ FatalError(msgId, args = { })
+FatalError is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">FatalError(msgId, args = { })</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>msgId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>args</td>
+<td>dictionary{string, string}</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## GeneratedCharacterName
-GeneratedCharacterName is <a href="#client-packets">Client Packet</a> and used in <a href="#character-selection">Character Selection</a>
-+ GeneratedCharacterName(name)
+GeneratedCharacterName is [Client Packet](#client-packets) and used in [Character Selection](#character-selection)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">GeneratedCharacterName(name)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>name</td>
+<td>string</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## GeneratedFamilyName
-GeneratedFamilyName is <a href="#client-packets">Client Packet</a> and used in <a href="#character-selection">Character Selection</a>
-+ GeneratedFamilyName(name)
+GeneratedFamilyName is [Client Packet](#client-packets) and used in [Character Selection](#character-selection)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">GeneratedFamilyName(name)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>name</td>
+<td>string</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## GmGotoMapAck
-GmGotoMapAck is <a href="#client-packets">Client Packet</a>
-+ GmGotoMapAck(mapList)
+GmGotoMapAck is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">GmGotoMapAck(mapList)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>mapList</td>
+<td>list< int></td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## GmGotoStartGroupAck
-GmGotoStartGroupAck is <a href="#client-packets">Client Packet</a>
-+ GmGotoStartGroupAck(startGroups)
+GmGotoStartGroupAck is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">GmGotoStartGroupAck(startGroups)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>startGroups</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## GmKillMapAck
-GmKillMapAck is <a href="#client-packets">Client Packet</a>
-+ GmKillMapAck(mapList)
+GmKillMapAck is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">GmKillMapAck(mapList)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>mapList</td>
+<td>list< int></td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## GmShowUserMissionsAck
-GmShowUserMissionsAck is <a href="#client-packets">Client Packet</a>
-+ GmShowUserMissionsAck(userId, displayName, missionInfo)
+GmShowUserMissionsAck is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">GmShowUserMissionsAck(userId, displayName, missionInfo)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>userId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>displayName</td>
+<td>string</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>missionInfo</td>
+<td>dictionary{int, structure}</td>
+<td>MissionInfo{missionid, <a href="#missioninfo">missionInfo</a>}</td>
+</tr>
+</table>
 
 ---
+
 ## GotLoot
-GotLoot is <a href="#client-packets">Client Packet</a>
-+ GotLoot(creatureEntityId, entityClassIdList, moneyAmount, creditType = _credittype.FUND)
+GotLoot is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">GotLoot(creatureEntityId, entityClassIdList, moneyAmount, creditType = _credittype.FUND)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>creatureEntityId</td>
+<td>ulong</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>entityClassIdList</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>moneyAmount</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>creditType</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## InventoryDisabled
-InventoryDisabled is <a href="#client-packets">Client Packet</a>
-+ InventoryDisabled(bDisabled)
+InventoryDisabled is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">InventoryDisabled(bDisabled)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>bDisabled</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## LogoutTimeRemaining
-LogoutTimeRemaining is <a href="#client-packets">Client Packet</a>
-+ LogoutTimeRemaining(timeRemaining)
+LogoutTimeRemaining is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">LogoutTimeRemaining(timeRemaining)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>timeRemaining</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## NonFatalError
-NonFatalError is <a href="#client-packets">Client Packet</a>
-+ NonFatalError(msgId, args = { })
+NonFatalError is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">NonFatalError(msgId, args = { })</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>msgId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>args</td>
+<td>dictionary{string, string}</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## Notification
-Notification is <a href="#client-packets">Client Packet</a>
-+ Notification(notificationId, notificationArgs)
+Notification is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">Notification(notificationId, notificationArgs)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>notificationId</th>
+</tr>
+<tr>
+<td>notificationId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>notificationArgs</td>
+<td>unknown</td>
+<td>ToDO: could be dictionary{string, string}</td>
+</tr>
+</table>
 
 ---
+
 ## PlayTutorialAudio
-PlayTutorialAudio is <a href="#client-packets">Client Packet</a>
-+ PlayTutorialAudio(audioSetId)
+PlayTutorialAudio is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">PlayTutorialAudio(audioSetId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>notificationId</th>
+</tr>
+<tr>
+<td>audioSetId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## PreWonkavate
-PreWonkavate is <a href="#client-packets">Client Packet</a> and used in <a href="#entering-the-world">Entering the world</a>
+PreWonkavate is [Client Packet](#client-packets) and used in [Entering the world](#entering-the-world)
 + PreWonkavatePacket initialize loading screen
 
-+ <span style="color:magenta">note: Client doesn't use wonkType, so we send 0 insted.</span>
++ <font color="magenta">note: Client doesn't use wonkType, so we send 0 insted.</font>
 <table>
 <tr>
 <th colspan="3">PreWonkavate(wonkType)</th>
@@ -1359,106 +1949,406 @@ PreWonkavate is <a href="#client-packets">Client Packet</a> and used in <a href=
 <tr>
 <td>wonkType</td>
 <td>int</td>
-<td><span style="color:red">Not used.</span></td>
+<td><font color="red">Not used.</font></td>
 </tr>
 </table>
 
 ---
 
 ## QAGiveMissionAck
-QAGiveMissionAck is <a href="#client-packets">Client Packet</a>
-+ QAGiveMissionAck(missionList)
+QAGiveMissionAck is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">QAGiveMissionAck(missionList)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>missionList</td>
+<td>list< int></td>
+<td><font color="red">Not used.</font></td>
+</tr>
+</table>
 
 ---
 
 ## RequestMovementBlock
-RequestMovementBlock is <a href="#client-packets">Client Packet</a>
-+ RequestMovementBlock()
+RequestMovementBlock is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">RequestMovementBlock()</th>
+</tr>
+<tr>
+<th colspan="3">0 arguments</th>
+</tr>
+</table>
 
 ---
+
 ## ReviveRequestInfo
-ReviveRequestInfo is <a href="#client-packets">Client Packet</a>
-+ ReviveRequestInfo(reviveInfoTuple)
+ReviveRequestInfo is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">ReviveRequestInfo(reviveInfoTuple)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>reviveInfoTuple</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## RunCameraScript
-RunCameraScript is <a href="#client-packets">Client Packet</a>
-+ RunCameraScript(scriptId)
+RunCameraScript is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">RunCameraScript(scriptId</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>scriptId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## SalaryPaid
-ServerCollisionData is <a href="#client-packets">Client Packet</a>
-+ SalaryPaid(salaryAmount)
+SalaryPaid is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">SalaryPaid(salaryAmount)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>salaryAmount</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## ServerCollisionData
-ServerCollisionData is <a href="#client-packets">Client Packet</a>
-+ ServerCollisionData(collisionData)
+ServerCollisionData is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">ServerCollisionData(collisionData)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>collisionData</td>
+<td>list< <a href="#collisiondata">collisionData</a>></td>
+<td>ToDo</td>
+</tr>
+</table>
+
+###### CollisionData
+<table>
+<tr>
+<th colspan="3">CollisionData(entityId, skeletonData, stateData)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>entityId</td>
+<td>ulong</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>skeletonData</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>stateData</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## ServerPerformanceMetrics
-ServerPerformanceMetrics is <a href="#client-packets">Client Packet</a>
-+ ServerPerformanceMetrics(avgLoopsPerSecond, peakLoopMs)
+ServerPerformanceMetrics is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">ServerPerformanceMetrics(avgLoopsPerSecond, peakLoopMs)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>avgLoopsPerSecond</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>peakLoopMs</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
 ## SetControlledActorId
-SetControlledActorId is <a href="#client-packets">Client Packet</a>
-+ SetControlledActorId(actorId)
+SetControlledActorId is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">SetControlledActorId(actorId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>actorId</td>
+<td>ulong</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## SetCurrentContextId
-SetCurrentContextId is <a href="#client-packets">Client Packet</a>
-+ SetCurrentContextId(contextId)
+SetCurrentContextId is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">SetCurrentContextId(contextId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>contextId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## SetIsContextOwner
-SetIsContextOwner is <a href="#client-packets">Client Packet</a>
-+ SetIsContextOwner(isOwner)
+SetIsContextOwner is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">SetIsContextOwner(isOwner)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>isOwner</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## SetIsGM
-SetIsGM is <a href="#client-packets">Client Packet</a>
-+ SetIsGM(isGM)
+SetIsGM is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">SetIsGM(isGM)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>isGM</td>
+<td>bool ??? or int</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## SetKillStreak
-SetKillStreak is <a href="#client-packets">Client Packet</a>
-+ SetKillStreak(count)
+SetKillStreak is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">SetKillStreak(count)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>count</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
 ## StartTrackingScriptableClientEvent
-StartTrackingScriptableClientEvent is <a href="#client-packets">Client Packet</a>
-+ StartTrackingScriptableClientEvent(eventId)
+StartTrackingScriptableClientEvent is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">StartTrackingScriptableClientEvent(eventId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>eventId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## StopTrackingScriptableClientEvent
-StopTrackingScriptableClientEvent is <a href="#client-packets">Client Packet</a>
-+ StopTrackingScriptableClientEvent(eventId)
+StopTrackingScriptableClientEvent is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">StopTrackingScriptableClientEvent(eventId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>eventId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
+
 ## UnrequestMovementBlock
-UnrequestMovementBlock is <a href="#client-packets">Client Packet</a>
-+ UnrequestMovementBlock()
+UnrequestMovementBlock is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">UnrequestMovementBlock()</th>
+</tr>
+<tr>
+<th colspan="3">0 arguments()</th>
+</tr>
+</table>
 
 ---
+
 ## UpdatePhysicalEntity
-UpdatePhysicalEntity is <a href="#client-packets">Client Packet</a>
-+ UpdatePhysicalEntity(entityId, entityData)
+UpdatePhysicalEntity is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">UpdatePhysicalEntity(entityId, entityData)</th>
+</tr>
+<tr>
+<td>entityId</td>
+<td>ulong</td>
+<td>Unique Id generated by server for every entity in game.</td>
+</tr>
+<tr>
+<td>entityData</td>
+<td>list< <a href="#entitydata">EntityData</a>></td>
+<td>List of entityData structure's. These packets will be called on the newly created entity. It behaves the same as if we've sent them separately. Order matters</td>
+</tr>
+</table>
 
 ---
+
 ## UserCreationFailed
-UserCreationFailed is <a href="#client-packets">Client Packet</a> and used in <tr><td><a href="#character-selection">Character Selection</a></td></tr>
-+ UserCreationFailed(errorCode)
+UserCreationFailed is [Client Packet](#client-packets) and used in [Character Selection](#character-selection)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">UserCreationFailed(errorCode)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>errorCode</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
 
 ---
 ## UserOptions
-UserOptions is <a href="#client-packets">Client Packet</a>
-+ UserOptions(optionsList)
+UserOptions is [Client Packet](#client-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">UserOptions(optionsList)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<td>optionsList</td>
+<td>list< <a href="#options">options</a>></td>
+<td>List of option structure</td>
+</tr>
+</table>
 
 ***
 
 # Communicator packets
-<a href="#Packet-groups-by-origin"><< Back to Packet groups by origin</a>
+[<< Back to Packet groups by origin](#Packet-groups-by-origin)
 + The communicator is that part of the client in charge of the chat messages.
 <table>
 <tr>
@@ -1499,7 +2389,8 @@ UserOptions is <a href="#client-packets">Client Packet</a>
 ---
 
 ## AddFriendAck
-AddFriendAck is <a href="#communicator-packets">Communicator Packet</a>
+
+AddFriendAck is [Communicator Packet](#communicator-packets)
 + Informs the client that new friend added successfuly or not
 <table>
 <tr>
@@ -1525,7 +2416,7 @@ AddFriendAck is <a href="#communicator-packets">Communicator Packet</a>
 ---
 
 ## AdminMessage
-AdminMessage is <a href="#communicator-packets">Communicator Packet</a>
+AdminMessage is [Communicator Packet](#communicator-packets)
 + Send mesage to client with "ADMIN MESSAGE" prefix.
 + Different filterId send message to different cannels and in different color's.
 <table>
@@ -1553,7 +2444,7 @@ AdminMessage is <a href="#communicator-packets">Communicator Packet</a>
 ---
 
 ## ChannelChat
-ChannelChat is <a href="#communicator-packets">Communicator Packet</a>
+ChannelChat is [Communicator Packet](#communicator-packets)
 + ChannelChat is used for both "client to server" and "server to client" communication.
 + ChannelChat packet send message to specific channel (general, trade , LFG , etc)
 <table>
@@ -1612,8 +2503,8 @@ ChannelChat is <a href="#communicator-packets">Communicator Packet</a>
 ---
 
 ## ChatChannelJoined
-ChatChannelJoined is <a href="#communicator-packets">Communicator Packet</a>
-+ info => ToDo
+ChatChannelJoined is [Communicator Packet](#communicator-packets)
++ info ToDo
 <table>
 <tr>
 <th colspan="3">ChatChannelJoined(channelId, mapEntityId = None, gameContextId = None)</th>
@@ -1643,11 +2534,11 @@ ChatChannelJoined is <a href="#communicator-packets">Communicator Packet</a>
 ---
 
 ## ChatChannelLeft
-ChatChannelLeft is <a href="#communicator-packets">Communicator Packet</a>
-+ info => ToDo
+ChatChannelLeft is [Communicator Packet](#communicator-packets)
++ info ToDo
 
 
-+ <span style="color:magenta">note: Client doesn't use mapEntityId and gameContextId, and they are set by default to none, so we can send only 1 argument.</span>
++ <font color="magenta">note: Client doesn't use mapEntityId and gameContextId, and they are set by default to none, so we can send only 1 argument.</font>
 <table>
 <tr>
 <th colspan="3">ChatChannelLeft(channelId, mapEntityId = None, gameContextId = None)</th>
@@ -1665,17 +2556,631 @@ ChatChannelLeft is <a href="#communicator-packets">Communicator Packet</a>
 <tr>
 <td>mapEntityId</td>
 <td>int</td>
-<td><span style="color:red">not used</span></td>
+<td><font color="red">not used</font></td>
 </tr>
 <tr>
 <td>gameContextId</td>
 <td>int</td>
-<td><span style="color:red">not used</span></td>
+<td><font color="red">not used</font></td>
 </tr>
 </table>
 
 ***
 
+# MapState Packets
+[<< Back to Packet groups by origin](#Packet-groups-by-origin)
+<table>
+<tr><th>MapState Packets</th></tr>
+<tr><td><a href="#mapmarkerinfo">MapMarkerInfo</a></td></tr>
+<tr><td><a href="#updatemapmarker">UpdateMapMarker</a></td></tr>
+</table>
+
+## MapMarkerInfo
+MapMarkerInfo is [MapState Packet](#mapstate-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">MapMarkerInfo(mapMarkers)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>mapMarkers</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## UpdateMapMarker
+UpdateMapMarker is [MapState Packet](#mapstate-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">UpdateMapMarker(channelId, mapEntityId = None, gameContextId = None)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>channelId</td>
+<td>int</td>
+<td>Id of chatChannel.</td>
+</tr>
+<tr>
+<td>mapEntityId</td>
+<td>int</td>
+<td>Player entety id.</td>
+</tr>
+<tr>
+<td>gameContextId</td>
+<td>int</td>
+<td>Id of message filter.</td>
+</tr>
+</table>
+
+***
+
+# MissionLog Packets
+[<< Back to Packet groups by origin](#Packet-groups-by-origin)
++ These packets are used in MissionLog
++ total 16 packet's
+<table>
+<tr>
+<th>AuctionHouse Packets</th>
+</tr>
+<tr><td><a href="#dispenseradiomission">DispenseRadioMission</a></td></tr>
+<tr><td><a href="#dispensesharedmission">DispenseSharedMission</a></td></tr>
+<tr><td><a href="#missioncleared">MissionCleared</a></td></tr>
+<tr><td><a href="#missioncompleteable">MissionCompleteable</a></td></tr>
+<tr><td><a href="#missioncompleted">MissionCompleted</a></td></tr>
+<tr><td><a href="#missiondiscarded">MissionDiscarded</a></td></tr>
+<tr><td><a href="#missiongained">MissionGained</a></td></tr>
+<tr><td><a href="#missionfailed">MissionFailed</a></td></tr>
+<tr><td><a href="#missionrewarded">MissionRewarded</a></td></tr>
+<tr><td><a href="#missionstatusinfo">MissionStatusInfo</a></td></tr>
+<tr><td><a href="#objectiveactivated">ObjectiveActivated</a></td></tr>
+<tr><td><a href="#objectivecompleted">ObjectiveCompleted</a></td></tr>
+<tr><td><a href="#objectivefailed">ObjectiveFailed</a></td></tr>
+<tr><td><a href="#objectiverevealed">ObjectiveRevealed</a></td></tr>
+<tr><td><a href="#updateobjectivecounter">UpdateObjectiveCounter</a></td></tr>
+<tr><td><a href="#updateobjectiveitemcounter">UpdateObjectiveItemCounter</a></td></tr>
+</table>
+
+## DispenseRadioMission
++ DispenseRadioMission is [MissionLog Packet](#missionlog-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">DispenseRadioMission(self, missionId, missionInfo, bForceDialog)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>missionId</td>
+<td>int</td>
+<td>Mission Id.</td>
+</tr>
+<tr>
+<td>missionInfo</td>
+<td>structure</td>
+<td><a href="#missioninfo">MissionInfo</a></td>
+</tr>
+<tr>
+<td>bForceDialog</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+###### MissionInfo
+<table>
+<tr>
+<th colspan="3">MissionInfo(missionStatus, bCompleteable, constantData, changeTime, objectiveList)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>missionStatus</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>bCompleteable</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>constantData</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>changeTime</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>objectiveList</td>
+<td>list< <a href="#objective">objective</a>></td>
+<td>ToDo</td>
+</tr>
+</table>
+
+###### Objective
+<table>
+<tr>
+<th colspan="3">Objective(objectiveId, objectiveStatus, ordinal, timeRemaining, counterDict, itemCounters, isRequired, indicatorList)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>objectiveId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>objectiveStatus</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>ordinal</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>timeRemaining</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>counterDict</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>itemCounters</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>isRequired</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>indicatorList</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## DispenseSharedMission
++ DispenseSharedMission is [MissionLog Packet](#missionlog-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">DispenseSharedMission(self, actorId, missionId, missionInfo)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>actorId</td>
+<td>ulong</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>missionId</td>
+<td>int</td>
+<td>Mission Id.</td>
+</tr>
+<tr>
+<td>missionInfo</td>
+<td>structure</td>
+<td><a href="#missioninfo">MissionInfo</a></td>
+</tr>
+</table>
+
+---
+
+## MissionCleared
++ MissionCleared is [MissionLog Packet](#missionlog-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">MissionCleared(self, missionId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>missionId</td>
+<td>int</td>
+<td>Mission Id.</td>
+</tr>
+</table>
+
+---
+
+## MissionCompleteable
++ MissionCompleteable is [MissionLog Packet](#missionlog-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">MissionCompleteable(self, missionId, bCompleteable)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>missionId</td>
+<td>int</td>
+<td>Mission Id.</td>
+</tr>
+<tr>
+<td>bCompleteable</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## MissionCompleted
++ MissionCompleted is [MissionLog Packet](#missionlog-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">MissionCompleted(self, missionId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>missionId</td>
+<td>int</td>
+<td>Mission Id.</td>
+</tr>
+</table>
+
+---
+
+## MissionDiscarded
++ MissionDiscarded is [MissionLog Packet](#missionlog-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">MissionDiscarded(self, missionId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>missionId</td>
+<td>int</td>
+<td>Mission Id.</td>
+</tr>
+</table>
+
+---
+
+## MissionGained
++ MissionGained is [MissionLog Packet](#missionlog-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">MissionGained(self, missionId, missionInfo)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>missionId</td>
+<td>int</td>
+<td>Mission Id.</td>
+</tr>
+<tr>
+<td>missionInfo</td>
+<td>structure</td>
+<td><a href="#missioninfo">MissionInfo</a></td>
+</tr>
+</table>
+
+---
+
+## MissionFailed
++ MissionFailed is [MissionLog Packet](#missionlog-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">MissionFailed(self, missionId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>missionId</td>
+<td>int</td>
+<td>Mission Id.</td>
+</tr>
+</table>
+
+---
+
+## MissionRewarded
++ MissionRewarded is [MissionLog Packet](#missionlog-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">MissionRewarded(self, missionId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>missionId</td>
+<td>int</td>
+<td>Mission Id.</td>
+</tr>
+</table>
+
+---
+
+## MissionStatusInfo
++ MissionStatusInfo is [MissionLog Packet](#missionlog-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">MissionStatusInfo(self, missionStatusDict)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>missionId</td>
+<td>int</td>
+<td>Mission Id.</td>
+</tr>
+<tr>
+<td>missionStatusDict</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## ObjectiveActivated
++ ObjectiveActivated is [MissionLog Packet](#missionlog-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">ObjectiveActivated(self, missionId, objectiveId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>missionId</td>
+<td>int</td>
+<td>Mission Id.</td>
+</tr>
+<tr>
+<td>objectiveId</td>
+<td>int</td>
+<td>Objective Id.</td>
+</tr>
+</table>
+
+---
+
+## ObjectiveCompleted
++ ObjectiveCompleted is [MissionLog Packet](#missionlog-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">ObjectiveCompleted(self, missionId, objectiveId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>missionId</td>
+<td>int</td>
+<td>Mission Id.</td>
+</tr>
+<tr>
+<td>objectiveId</td>
+<td>int</td>
+<td>Objective Id.</td>
+</tr>
+</table>
+
+---
+
+## ObjectiveFailed
++ ObjectiveFailed is [MissionLog Packet](#missionlog-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">ObjectiveFailed(self, missionId, objectiveId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>missionId</td>
+<td>int</td>
+<td>Mission Id.</td>
+</tr>
+<tr>
+<td>objectiveId</td>
+<td>int</td>
+<td>Objective Id.</td>
+</tr>
+</table>
+
+---
+
+## ObjectiveRevealed
++ ObjectiveRevealed is [MissionLog Packet](#missionlog-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">ObjectiveRevealed(self, missionId, objectiveId, missionInfo)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>missionId</td>
+<td>int</td>
+<td>Mission Id.</td>
+</tr>
+<tr>
+<td>objectiveId</td>
+<td>int</td>
+<td>Objective Id.</td>
+</tr>
+<tr>
+<td>missionInfo</td>
+<td>structure</td>
+<td><a href="#missioninfo">MissionInfo</a></td>
+</tr>
+</table>
+
+---
+
+## UpdateObjectiveCounter
++ UpdateObjectiveCounter is [MissionLog Packet](#missionlog-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">UpdateObjectiveCounter(self, missionId, objectiveId, counterId, counterVal, initialVal, targetVal)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>missionId</td>
+<td>int</td>
+<td>Mission Id.</td>
+</tr>
+<tr>
+<td>objectiveId</td>
+<td>int</td>
+<td>Objective Id.</td>
+</tr>
+<tr>
+<td>counterid</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<td>counterVal</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>initialVal</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>targetVal</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## UpdateObjectiveItemCounter
++ UpdateObjectiveItemCounter is [MissionLog Packet](#missionlog-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">UpdateObjectiveItemCounter(self, missionId, objectiveId, itemClassId, counterVal, targetVal)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>missionId</td>
+<td>int</td>
+<td>Mission Id.</td>
+</tr>
+<tr>
+<td>objectiveId</td>
+<td>int</td>
+<td>Objective Id.</td>
+</tr>
+<tr>
+<td>itemClassId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>counterVal</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>targetVal</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+***
 # DEV: Example empty table for copy pasting to create new packet tables
 <table>
 <tr>
