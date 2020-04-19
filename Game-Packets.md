@@ -18,6 +18,7 @@ The packets contain a marshalled python object: a tuple with the actual data ins
 <tr><td><a href="#communicator-packets">Communicator Packets</a></td></tr>
 <tr><td><a href="#mapstate-packets">MapState Packets</a></td></tr>
 <tr><td><a href="#missionlog-packets">MissionLog Packets</a></td></tr>
+<tr><td><a href="#party-packets">Party Packets</a></td></tr>
 </table>
 
 ***
@@ -59,7 +60,7 @@ The packets contain a marshalled python object: a tuple with the actual data ins
 # AuctionHouse Packets
 [<< Back to Packet groups by origin](#Packet-groups-by-origin)
 + These packets are used in AuctionHouse 
-
++ total 12 packet's
 <table>
 <tr>
 <th>AuctionHouse Packets</th>
@@ -1376,7 +1377,7 @@ DisplayPlayerNotification is [Client Packet](#client-packets)
 </tr>
 <tr>
 <td>args</td>
-<td>dictionary {string, string}</td>
+<td>dictionary< string, string></td>
 <td>ToDo</td>
 </tr>
 </table>
@@ -1423,7 +1424,7 @@ DisplaySystemMessage is [Client Packet](#client-packets)
 </tr>
 <tr>
 <td>args</td>
-<td>dictionary {string, string}</td>
+<td>dictionary< string, string></td>
 <td>ToDo</td>
 </tr>
 <tr>
@@ -1638,7 +1639,7 @@ FatalError is [Client Packet](#client-packets)
 </tr>
 <tr>
 <td>args</td>
-<td>dictionary{string, string}</td>
+<td>dictionary< string, string></td>
 <td>ToDo</td>
 </tr>
 </table>
@@ -1774,7 +1775,7 @@ GmShowUserMissionsAck is [Client Packet](#client-packets)
 </tr>
 <tr>
 <td>missionInfo</td>
-<td>dictionary{int, structure}</td>
+<td>dictionary< int, structure></td>
 <td>MissionInfo{missionid, <a href="#missioninfo">missionInfo</a>}</td>
 </tr>
 </table>
@@ -1878,7 +1879,7 @@ NonFatalError is [Client Packet](#client-packets)
 </tr>
 <tr>
 <td>args</td>
-<td>dictionary{string, string}</td>
+<td>dictionary< string, string></td>
 <td>ToDo</td>
 </tr>
 </table>
@@ -1905,7 +1906,7 @@ Notification is [Client Packet](#client-packets)
 <tr>
 <td>notificationArgs</td>
 <td>unknown</td>
-<td>ToDO: could be dictionary{string, string}</td>
+<td>ToDO: could be dictionary< string, string></td>
 </tr>
 </table>
 
@@ -3181,6 +3182,850 @@ UpdateMapMarker is [MapState Packet](#mapstate-packets)
 </table>
 
 ***
+
+# Party Packets
+[<< Back to Packet groups by origin](#Packet-groups-by-origin)
++ These packets are used in AuctionHouse 
++ total 28 packet's
+<table>
+<tr>
+<th>Party Packets</th>
+</tr>
+<tr><td><a href="#addpartymember">AddPartyMember</a></td></tr>
+<tr><td><a href="#addsquadmember">AddSquadMember</a></td></tr>
+<tr><td><a href="#changepartylootmethod">ChangePartyLootMethod</a></td></tr>
+<tr><td><a href="#changepartylootthreshold">ChangePartyLootThreshold</a></td></tr>
+<tr><td><a href="#displaypartymessage">DisplayPartyMessage</a></td></tr>
+<tr><td><a href="#invitedplayertoparty">InvitedPlayerToParty</a></td></tr>
+<tr><td><a href="#invitesquadconfirmationrequest">InviteSquadConfirmationRequest</a></td></tr>
+<tr><td><a href="#invitetoparty">InviteToParty</a></td></tr>
+<tr><td><a href="#joinsquadrequestreceived">JoinSquadRequestReceived</a></td></tr>
+<tr><td><a href="#joinsquadrequestsent">JoinSquadRequestSent</a></td></tr>
+<tr><td><a href="#partydisbanded">PartyDisbanded</a></td></tr>
+<tr><td><a href="#partymemberlist">PartyMemberList</a></td></tr>
+<tr><td><a href="#partymemberloot">PartyMemberLoot</a></td></tr>
+<tr><td><a href="#partymemberroll">PartyMemberRoll</a></td></tr>
+<tr><td><a href="#partymembervoiceid">PartyMemberVoiceId</a></td></tr>
+<tr><td><a href="#partymembervoiceids">PartyMemberVoiceIds</a></td></tr>
+<tr><td><a href="#removepartymember">RemovePartyMember</a></td></tr>
+<tr><td><a href="#removesquadmember">RemoveSquadMember</a></td></tr>
+<tr><td><a href="#requesttojoinleaderconfirmationrequest">RequestToJoinLeaderConfirmationRequest</a></td></tr>
+<tr><td><a href="#setcurrentpartyid">SetCurrentPartyId</a></td></tr>
+<tr><td><a href="#setpartyleader">SetPartyLeader</a></td></tr>
+<tr><td><a href="#squadmemberlist">SquadMemberList</a></td></tr>
+<tr><td><a href="#squadrequestcanceled">SquadRequestCanceled</a></td></tr>
+<tr><td><a href="#squadrequestdeclined">SquadRequestDeclined</a></td></tr>
+<tr><td><a href="#squadrequestsuccess">SquadRequestSuccess</a></td></tr>
+<tr><td><a href="#updatepartymemberinfo">UpdatePartyMemberInfo</a></td></tr>
+<tr><td><a href="#voicechatavailable">VoiceChatAvailable</a></td></tr>
+<tr><td><a href="#voicechatconnectinfo">VoiceChatConnectInfo</a></td></tr>
+</table>
+
+## AddPartyMember
++ AddPartyMember is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">AddPartyMember(userId, name, classId, level, isAfk)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>userId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>name</td>
+<td>string</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>classId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>level</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>isAfk</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## AddSquadMember
++ AddSquadMember is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">AddSquadMember(userId, entityId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>userId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>entityId</td>
+<td>ulong</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## ChangePartyLootMethod
++ ChangePartyLootMethod is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">ChangePartyLootMethod(newOption)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>newOption</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## ChangePartyLootThreshold
++ ChangePartyLootThreshold is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">ChangePartyLootThreshold(newOption)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>newOption</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## DisplayPartyMessage
++ DisplayPartyMessage is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">DisplayPartyMessage(msgId, args = { })</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>msgId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>args</td>
+<td>dictionary< string, string></td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## InvitedPlayerToParty
++ InvitedPlayerToParty is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">InvitedPlayerToParty(inviteeName, isTargetAfk)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>inviteeName</td>
+<td>string</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>isTargetAfk</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## InviteSquadConfirmationRequest
++ InviteSquadConfirmationRequest is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">InviteSquadConfirmationRequest(inviteeName)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>inviteeName</td>
+<td>string</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## InviteToParty
++ InviteToParty is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">InviteToParty(senderName, senderSquadInfo)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>senderName</td>
+<td>string</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>senderSquadInfo</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## JoinSquadRequestReceived
++ JoinSquadRequestReceived is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">JoinSquadRequestReceived(senderName, senderSquadInfo, senderUserId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>senderName</td>
+<td>string</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>senderSquadInfo</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>senderUserId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## JoinSquadRequestSent
++ JoinSquadRequestSent is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">JoinSquadRequestSent(inviteeName, isTargetAfk)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>inviteeName</td>
+<td>string</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>isTargetAfk</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## PartyDisbanded
++ PartyDisbanded is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr><th colspan="3">PartyDisbanded()</th></tr>
+<tr><th colspan="3">0 arguments</th></tr>
+</table>
+
+---
+
+## PartyMemberList
++ PartyMemberList is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">PartyMemberList(partyList)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>partyList</td>
+<td>list< <a href="#partymember">PartyMember</a>></td>
+<td>ToDo</td>
+</tr>
+</table>
+
+###### PartyMember
+<table>
+<tr>
+<th colspan="3">PartyMember(userId, name, classId, level, isAfk)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>userId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>name</td>
+<td>string</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>classId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>level</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>isAfk</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## PartyMemberLoot
++ PartyMemberLoot is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">PartyMemberLoot(userId, creatureEntityId, lootClassIds, moneyAmount)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>userId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>creatureEntityId</td>
+<td>ulong</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>lootClassIds</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>moneyAmount</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>o</td>
+</tr>
+</table>
+
+---
+
+## PartyMemberRoll
++ PartyMemberRoll is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">PartyMemberRoll(itemClassId, winnerUserId, rolls, isGreedRoll)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>itemClassId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>winnerUserId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>rolls</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>isGreedRoll</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>o</td>
+</tr>
+</table>
+
+---
+
+## PartyMemberVoiceId
++ PartyMemberVoiceId is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">PartyMemberVoiceId(userId, voiceId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>userId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>voiceId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## PartyMemberVoiceIds
++ PartyMemberVoiceIds is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">PartyMemberVoiceIds(PartyMemberVoiceIds)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>memberList</td>
+<td>list< <a href="#voicemember">VoiceMember</a>></td>
+<td>ToDo</td>
+</tr>
+</table>
+
+###### VoiceMember
+<table>
+<tr>
+<th colspan="3">VoiceMember(userId, voiceId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>userId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>voiceId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## RemovePartyMember
++ RemovePartyMember is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">RemovePartyMember(userId, wasKicked = False)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>userId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>wasKicked</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## RemoveSquadMember
++ RemoveSquadMember is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">RemoveSquadMember(userId, entityId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>userId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>entityId</td>
+<td>ulong</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## RequestToJoinLeaderConfirmationRequest
++ RequestToJoinLeaderConfirmationRequest is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">RequestToJoinLeaderConfirmationRequest(inviteeName)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>inviteeName</td>
+<td>string</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## SetCurrentPartyId
++ SetCurrentPartyId is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">SetCurrentPartyId(squadId, wasKicked = False)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>squadId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>wasKicked</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## SetPartyLeader
++ SetPartyLeader is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">SetPartyLeader(userId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>userId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## SquadMemberList
++ SquadMemberList is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">SquadMemberList(squadMembers, partyExclusiveMap)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>squadMembers</td>
+<td>list< <a href="#squadmember">SquadMember</a>></td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>partyExclusiveMap</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+###### SquadMember
+<table>
+<tr>
+<th colspan="3">SquadMember(userId, entityId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>userId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>entityId</td>
+<td>ulong</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## SquadRequestCanceled
++ SquadRequestCanceled is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">SquadRequestCanceled(inviterName)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>inviterName</td>
+<td>string</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## SquadRequestDeclined
++ SquadRequestDeclined is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">SquadRequestDeclined(receiverName)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>receiverName</td>
+<td>string</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## SquadRequestSuccess
++ SquadRequestSuccess is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">SquadRequestSuccess(inviteeName)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>inviteeName</td>
+<td>string</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## UpdatePartyMemberInfo
++ UpdatePartyMemberInfo is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">UpdatePartyMemberInfo(userId, name, classId, level, isAfk)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>userId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>name</td>
+<td>string</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>classId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>level</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>isAfk</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## VoiceChatAvailable
++ VoiceChatAvailable is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">VoiceChatAvailable(isAvail)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>isAvail</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## VoiceChatConnectInfo
++ VoiceChatConnectInfo is [Party Packet](#party-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">VoiceChatConnectInfo(serverAddr, groupId, playerId, token)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>serverAddr</td>
+<td>string</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>groupId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>playerId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>token</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+***
+
 # DEV: Example empty table for copy pasting to create new packet tables
 <table>
 <tr>
