@@ -19,6 +19,11 @@ The packets contain a marshalled python object: a tuple with the actual data ins
 <tr><td><a href="#mapstate-packets">MapState Packets</a></td></tr>
 <tr><td><a href="#missionlog-packets">MissionLog Packets</a></td></tr>
 <tr><td><a href="#party-packets">Party Packets</a></td></tr>
+<tr><td><a href="#petition-packets">Petition Packets</a></td></tr>
+<tr><td><a href="#physicalentity-packets">PhysicalEntity Packets</a></td></tr>
+<tr><td><a href="#prestige-packets">Prestige Packets</a></td></tr>
+<tr><td><a href="#social-packets">Social Packets</a></td></tr>
+<tr><td><a href="#team-packets">Team Packets</a></td></tr>
 </table>
 
 ***
@@ -38,7 +43,7 @@ The packets contain a marshalled python object: a tuple with the actual data ins
 <tr><td><a href="#deletecharacterfailed">DeleteCharacterFailed</a></td></tr>
 <tr><td><a href="#generatedcharactername">GeneratedCharacterName</a></td></tr>
 <tr><td><a href="#generatedfamilyname">GeneratedFamilyName</a></td></tr>
-<tr><td><a href="#usercreationfailedpacket">UserCreationFailedPacket</a></td></tr>
+<tr><td><a href="#usercreationfailed">UserCreationFailed</a></td></tr>
 </table>
 
 ***
@@ -63,7 +68,7 @@ The packets contain a marshalled python object: a tuple with the actual data ins
 + total 12 packet's
 <table>
 <tr>
-<th>AuctionHouse Packets</th>
+<th>Packets</th>
 </tr>
 <tr><td><a href="#auctionbuyoutfailed">AuctionBuyoutFailed</a></td></tr>
 <tr><td><a href="#auctionbuyoutsuccess">AuctionBuyoutSuccess</a></td></tr>
@@ -359,7 +364,7 @@ QuerySuccess is [AuctionHuose Packet](#auctionhouse-packets)
 + These packets are used in clan manager.
 <table>
 <tr>
-<th>Clan Packets</th>
+<th>Packets</th>
 </tr>
 <tr><td><a href="#clancreated">ClanCreated</a></td></tr>
 <tr><td><a href="#clandeleted">ClanDeleted</a></td></tr>
@@ -2571,7 +2576,7 @@ ChatChannelLeft is [Communicator Packet](#communicator-packets)
 # MapState Packets
 [<< Back to Packet groups by origin](#Packet-groups-by-origin)
 <table>
-<tr><th>MapState Packets</th></tr>
+<tr><th>Packets</th></tr>
 <tr><td><a href="#mapmarkerinfo">MapMarkerInfo</a></td></tr>
 <tr><td><a href="#updatemapmarker">UpdateMapMarker</a></td></tr>
 </table>
@@ -2634,7 +2639,7 @@ UpdateMapMarker is [MapState Packet](#mapstate-packets)
 + total 16 packet's
 <table>
 <tr>
-<th>AuctionHouse Packets</th>
+<th>Packets</th>
 </tr>
 <tr><td><a href="#dispenseradiomission">DispenseRadioMission</a></td></tr>
 <tr><td><a href="#dispensesharedmission">DispenseSharedMission</a></td></tr>
@@ -3185,11 +3190,11 @@ UpdateMapMarker is [MapState Packet](#mapstate-packets)
 
 # Party Packets
 [<< Back to Packet groups by origin](#Packet-groups-by-origin)
-+ These packets are used in AuctionHouse 
++ These packets are used in party manager 
 + total 28 packet's
 <table>
 <tr>
-<th>Party Packets</th>
+<th>Packets</th>
 </tr>
 <tr><td><a href="#addpartymember">AddPartyMember</a></td></tr>
 <tr><td><a href="#addsquadmember">AddSquadMember</a></td></tr>
@@ -3290,7 +3295,7 @@ UpdateMapMarker is [MapState Packet](#mapstate-packets)
 
 ## ChangePartyLootMethod
 + ChangePartyLootMethod is [Party Packet](#party-packets)
-+ info ToDo
++ Notify player that loot option has changed
 <table>
 <tr>
 <th colspan="3">ChangePartyLootMethod(newOption)</th>
@@ -3311,7 +3316,7 @@ UpdateMapMarker is [MapState Packet](#mapstate-packets)
 
 ## ChangePartyLootThreshold
 + ChangePartyLootThreshold is [Party Packet](#party-packets)
-+ info ToDo
++ Notify player that loot option has changed
 <table>
 <tr>
 <th colspan="3">ChangePartyLootThreshold(newOption)</th>
@@ -3358,7 +3363,7 @@ UpdateMapMarker is [MapState Packet](#mapstate-packets)
 
 ## InvitedPlayerToParty
 + InvitedPlayerToParty is [Party Packet](#party-packets)
-+ info ToDo
++ Sucessfully invited a player to a party
 <table>
 <tr>
 <th colspan="3">InvitedPlayerToParty(inviteeName, isTargetAfk)</th>
@@ -3384,7 +3389,7 @@ UpdateMapMarker is [MapState Packet](#mapstate-packets)
 
 ## InviteSquadConfirmationRequest
 + InviteSquadConfirmationRequest is [Party Packet](#party-packets)
-+ info ToDo
++ Request confirmation for inviting a squad
 <table>
 <tr>
 <th colspan="3">InviteSquadConfirmationRequest(inviteeName)</th>
@@ -3431,7 +3436,7 @@ UpdateMapMarker is [MapState Packet](#mapstate-packets)
 
 ## JoinSquadRequestReceived
 + JoinSquadRequestReceived is [Party Packet](#party-packets)
-+ info ToDo
++ Join squad request received from server
 <table>
 <tr>
 <th colspan="3">JoinSquadRequestReceived(senderName, senderSquadInfo, senderUserId)</th>
@@ -3462,7 +3467,7 @@ UpdateMapMarker is [MapState Packet](#mapstate-packets)
 
 ## JoinSquadRequestSent
 + JoinSquadRequestSent is [Party Packet](#party-packets)
-+ info ToDo
++ Squad request has been sent
 <table>
 <tr>
 <th colspan="3">JoinSquadRequestSent(inviteeName, isTargetAfk)</th>
@@ -3593,7 +3598,7 @@ UpdateMapMarker is [MapState Packet](#mapstate-packets)
 
 ## PartyMemberRoll
 + PartyMemberRoll is [Party Packet](#party-packets)
-+ info ToDo
++ Receiving party member roll data from the server.
 <table>
 <tr>
 <th colspan="3">PartyMemberRoll(itemClassId, winnerUserId, rolls, isGreedRoll)</th>
@@ -3867,7 +3872,7 @@ UpdateMapMarker is [MapState Packet](#mapstate-packets)
 
 ## SquadRequestCanceled
 + SquadRequestCanceled is [Party Packet](#party-packets)
-+ info ToDo
++ Squad request has been canceled
 <table>
 <tr>
 <th colspan="3">SquadRequestCanceled(inviterName)</th>
@@ -3888,7 +3893,7 @@ UpdateMapMarker is [MapState Packet](#mapstate-packets)
 
 ## SquadRequestDeclined
 + SquadRequestDeclined is [Party Packet](#party-packets)
-+ info ToDo
++ Squad request has been declined
 <table>
 <tr>
 <th colspan="3">SquadRequestDeclined(receiverName)</th>
@@ -3909,7 +3914,7 @@ UpdateMapMarker is [MapState Packet](#mapstate-packets)
 
 ## SquadRequestSuccess
 + SquadRequestSuccess is [Party Packet](#party-packets)
-+ info ToDo
++ squad request has been successful
 <table>
 <tr>
 <th colspan="3">SquadRequestSuccess(inviteeName)</th>
@@ -3971,7 +3976,7 @@ UpdateMapMarker is [MapState Packet](#mapstate-packets)
 
 ## VoiceChatAvailable
 + VoiceChatAvailable is [Party Packet](#party-packets)
-+ info ToDo
++ Sends the server a request to join voice channel if not already connected
 <table>
 <tr>
 <th colspan="3">VoiceChatAvailable(isAvail)</th>
@@ -4020,6 +4025,1269 @@ UpdateMapMarker is [MapState Packet](#mapstate-packets)
 <tr>
 <td>token</td>
 <td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+***
+
+# Petition Packets
+[<< Back to Packet groups by origin](#Packet-groups-by-origin)
++ These packets are used in petition manager 
++ total 7 packet's
+<table>
+<tr>
+<th>Packets</th>
+</tr>
+<tr><td><a href="#addtopetitionack">AddToPetitionAck</a></td></tr>
+<tr><td><a href="#cancelpetitionack">CancelPetitionAck</a></td></tr>
+<tr><td><a href="#createpetitionack">CreatePetitionAck</a></td></tr>
+<tr><td><a href="#retrievekbarticleack">RetrieveKBArticleAck</a></td></tr>
+<tr><td><a href="#retrievepetitionack">RetrievePetitionAck</a></td></tr>
+<tr><td><a href="#searchkback">SearchKBAck</a></td></tr>
+<tr><td><a href="#searchpetitionsack">SearchPetitionsAck</a></td></tr>
+</table>
+
+---
+
+## AddToPetitionAck
++ AddToPetitionAck is [Petition Packet](#petition-packets)
++ <font color="red"><b>note: This methos is emtpy on client side, so we dont need to use it.</b></font>
+<table>
+<tr>
+<th colspan="3">AddToPetitionAck(success, petitionId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>success</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>petitionId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## CancelPetitionAck
++ CancelPetitionAck is [Petition Packet](#petition-packets)
++ <font color="red"><b>note: This methos is emtpy on client side, so we dont need to use it.</b></font>
+<table>
+<tr>
+<th colspan="3">CancelPetitionAck(success, petitionId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>success</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>petitionId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## CreatePetitionAck
++ CreatePetitionAck is [Petition Packet](#petition-packets)
++ info ToDo
+<table>
+<tr>
+<th colspan="3">CreatePetitionAck(success, petitionId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>success</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>petitionId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## RetrieveKBArticleAck
++ RetrieveKBArticleAck is [Petition Packet](#petition-packets)
++ <font color="red"><b>note: This methos is emtpy on client side, so we dont need to use it.</b></font>
+<table>
+<tr>
+<th colspan="3">RetrieveKBArticleAck(success, kbArticleId, articleInfo)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>success</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>kbArticleId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>articleInfo</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## RetrievePetitionAck
++ RetrievePetitionAck is [Petition Packet](#petition-packets)
++ <font color="red"><b>note: This methos is emtpy on client side, so we dont need to use it.</b></font>
+<table>
+<tr>
+<th colspan="3">RetrievePetitionAck(success, petitionId, petitionInfo)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>success</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>petitionId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>petitionInfo</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## SearchKBAck
++ SearchKBAck is [Petition Packet](#petition-packets)
++ <font color="red"><b>note: This methos is emtpy on client side, so we dont need to use it.</b></font>
+<table>
+<tr>
+<th colspan="3">SearchKBAck(success, resultList)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>success</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>resultList</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## SearchPetitionsAck
++ SearchPetitionsAck is [Petition Packet](#petition-packets)
++ <font color="red"><b>note: This methos is emtpy on client side, so we dont need to use it.</b></font>
+<table>
+<tr>
+<th colspan="3">SearchPetitionsAck(success, resultList)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>success</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>resultList</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+***
+
+# PhysicalEntity Packets
+[<< Back to Packet groups by origin](#Packet-groups-by-origin)
++ total 14 packet's
+<table>
+<tr>
+<th>Packets</th>
+</tr>
+<tr><td><a href="#bodyattributes">BodyAttributes</a></td></tr>
+<tr><td><a href="#callgameeffectmethod">CallGameEffectMethod</a></td></tr>
+<tr><td><a href="#examineresults">ExamineResults</a></td></tr>
+<tr><td><a href="#gameeffectattached">GameEffectAttached</a></td></tr>
+<tr><td><a href="#gameeffectattachfailed">GameEffectAttachFailed</a></td></tr>
+<tr><td><a href="#gameeffectdetached">GameEffectDetached</a></td></tr>
+<tr><td><a href="#gameeffects">GameEffects</a></td></tr>
+<tr><td><a href="#gameeffecttick">GameEffectTick</a></td></tr>
+<tr><td><a href="#gameeffectupdatetooltip">GameEffectUpdateTooltip</a></td></tr>
+<tr><td><a href="#istargetable">IsTargetable</a></td></tr>
+<tr><td><a href="#performobjectability">PerformObjectAbility</a></td></tr>
+<tr><td><a href="#serverskeleton">ServerSkeleton</a></td></tr>
+<tr><td><a href="#worldlocationdescriptor">WorldLocationDescriptor</a></td></tr>
+<tr><td><a href="#worldplacementdescriptor">WorldPlacementDescriptor</a></td></tr>
+</table>
+
+---
+
+## BodyAttributes
++ BodyAttributes is [PhysicalEntity Packet](#physicalentity-packets)
++ Called by the server to set physical entity body attributes (typically used during entity construction).
+<table>
+<tr>
+<th colspan="3">BodyAttributes(self, scale, hue, ignoreABVs, ignoreWS, hue2)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>scale</td>
+<td>float</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>hue</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>ignoreABVs</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>ignoreWS</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>hue2</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## CallGameEffectMethod
++ CallGameEffectMethod is [PhysicalEntity Packet](#physicalentity-packets)
++ Call the given method in the game effect.
+<table>
+<tr>
+<th colspan="3">CallGameEffectMethod(self, effectId, methodName, args=())</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>effectId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>methodName</td>
+<td>string</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>args</td>
+<td>tuple</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## ExamineResults
++ ExamineResults is [PhysicalEntity Packet](#physicalentity-packets)
++ This code section failed 
+<table>
+<tr><th colspan="3">ExamineResults(???)</th></tr>
+<tr><th colspan="3">unknown args number and type</th></tr>
+</table>
+
+---
+
+## GameEffectAttached
++ GameEffectAttached is [PhysicalEntity Packet](#physicalentity-packets)
++ Notification that a game effect was attached to this entity
+<table>
+<tr>
+<th colspan="3">GameEffectAttached(self, typeId, effectId, level, sourceId, announce, tooltipDict, *args)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>typeId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>effectId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>level</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>sourceId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>announce</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>tooltipDict</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>args</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## GameEffectAttachFailed
++ GameEffectAttachFailed is [PhysicalEntity Packet](#physicalentity-packets)
++ Notification that an effect didn't attach for some reason
+<table>
+<tr>
+<th colspan="3">GameEffectAttachFailed(self, typeId, reason, sourceId, delayMs)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>typeId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>reason</td>
+<td>string</td>
+<td>ToDo</td>
+</tr>
+<td>sourceId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>delayMs</td>
+<td>float</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## GameEffectDetached
++ GameEffectDetached is [PhysicalEntity Packet](#physicalentity-packets)
++ Notification that the given game effect has been detached
+<table>
+<tr>
+<th colspan="3">GameEffectDetached(self, effectId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>effectId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## GameEffects
++ GameEffects is [PhysicalEntity Packet](#physicalentity-packets)
++ Receive a list of game effect data that are attached to this physical.
+<table>
+<tr>
+<th colspan="3">GameEffects(self, effectDataSeq)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>effectDataSeq</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## GameEffectTick
++ GameEffectTick is [PhysicalEntity Packet](#physicalentity-packets)
++ Notification that the effect did something.
+<table>
+<tr>
+<th colspan="3">GameEffectTick(self, effectId, *args)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>effectId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>args</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## GameEffectUpdateTooltip
++ GameEffectUpdateTooltip is [PhysicalEntity Packet](#physicalentity-packets)
++  Notification the game effect tooltip data has changed.
+<table>
+<tr>
+<th colspan="3">GameEffectUpdateTooltip(self, effectId, tooltipDict)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>effectId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>tooltipDict</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## IsTargetable
++ IsTargetable is [PhysicalEntity Packet](#physicalentity-packets)
++ Informs the client is entity targetable or not.
+<table>
+<tr>
+<th colspan="3">IsTargetable(self, bIsTargetable)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>bIsTargetable</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## PerformObjectAbility
++ PerformObjectAbility is [PhysicalEntity Packet](#physicalentity-packets)
++ Perform the object ability.
+<table>
+<tr>
+<th colspan="3">PerformObjectAbility(self, actionId, argId, hits, misses, *args)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>actionId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>argId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>hits</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>misses</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>args</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## ServerSkeleton
++ ServerSkeleton is [PhysicalEntity Packet](#physicalentity-packets)
++ This code section failed 
+<table>
+<tr><th colspan="3">ServerSkeleton(???)</th></tr>
+<tr><th colspan="3">unknown args number and type</th></tr>
+</table>
+
+---
+
+## WorldLocationDescriptor
++ WorldLocationDescriptor is [PhysicalEntity Packet](#physicalentity-packets)
++ Called by the server to place the object in world at the specific position.
+<table>
+<tr>
+<th colspan="3">WorldLocationDescriptor(self, translate, rotate)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>translate</td>
+<td><a href="#position">Position</a></td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>rotate</td>
+<td><a href="#rotation">Rotation</a></td>
+<td>ToDo</td>
+</tr>
+</table>
+
+###### Position
+<table>
+<tr>
+<th colspan="3">Position(x, y, z)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>x</td>
+<td>float</td>
+<td>x coord</td>
+</tr>
+<tr>
+<td>y</td>
+<td>float</td>
+<td>y coord</td>
+</tr>
+<tr>
+<td>z</td>
+<td>float</td>
+<td>z coord</td>
+</tr>
+</table>
+
+###### Rotation
+<table>
+<tr>
+<th colspan="3">Rotation(x, y, z, w)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>x</td>
+<td>float</td>
+<td>x coord</td>
+</tr>
+<tr>
+<td>y</td>
+<td>float</td>
+<td>y coord</td>
+</tr>
+<tr>
+<td>z</td>
+<td>float</td>
+<td>z coord</td>
+</tr>
+<tr>
+<td>w</td>
+<td>float</td>
+<td>w coord</td>
+</tr>
+</table>
+
+---
+
+## WorldPlacementDescriptor
++ WorldPlacementDescriptor is [PhysicalEntity Packet](#physicalentity-packets)
++ Called by the server to place an object at a connection point.
+<table>
+<tr>
+<th colspan="3">WorldPlacementDescriptor(self, plugId, destEntityId, socketId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>plugId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>destEntityId</td>
+<td>ulong</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>socketId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+***
+
+# Prestige Packets
+[<< Back to Packet groups by origin](#Packet-groups-by-origin)
++ total 3 packet's
+<table>
+<tr>
+<th>Packets</th>
+</tr>
+<tr><td><a href="#receivedcreaturekillprestige">ReceivedCreatureKillPrestige</a></td></tr>
+<tr><td><a href="#receiveditemlootprestige">ReceivedItemLootPrestige</a></td></tr>
+<tr><td><a href="#wagereditemoutleveled">WageredItemOutLeveled</a></td></tr>
+</table>
+
+---
+
+## ReceivedCreatureKillPrestige
++ ReceivedCreatureKillPrestige is [Prestige Packet](#prestige-packets)
++ Notice from server that the player has received 'prestige' loot by killing a creature.
+<table>
+<tr>
+<th colspan="3">ReceivedCreatureKillPrestige(entityId, amount)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>entityId</td>
+<td>ulong</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>amount</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## ReceivedItemLootPrestige
++ ReceivedItemLootPrestige is [Prestige Packet](#prestige-packets)
++ Notice from server that the player has received 'prestige' by looting a rare item.
+<table>
+<tr>
+<th colspan="3">ReceivedItemLootPrestige(amount, qualityId, itemTemplateId, moduleIds)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>entityId</td>
+<td>ulong</td>
+<td>The item entityId</td>
+</tr>
+<tr>
+<td>qualityId</td>
+<td>int</td>
+<td>Quality of the item looted</td>
+</tr>
+<tr>
+<td>itemTemplateId</td>
+<td>int</td>
+<td>Template id of the item looted</td>
+</tr>
+<tr>
+<td>moduleIds</td>
+<td>list< int></td>
+<td>Modules of the item looted</td>
+</tr>
+</table>
+
+---
+
+## WageredItemOutLeveled
++ WageredItemOutLeveled is [Prestige Packet](#prestige-packets)
++ Notice from server that our wagered item is out leveled by the character.
+<table>
+<tr><th colspan="3">WageredItemOutLeveled()</th></tr>
+<tr><td colspan="3">0 arguments</td></tr>
+</table>
+
+***
+
+# Social Packets
+[<< Back to Packet groups by origin](#Packet-groups-by-origin)
++ These packets are used in Social 
++ total 8 packet's
+<table>
+<tr>
+<th>Packets</th>
+</tr>
+<tr><td><a href="#friendadded">FriendAdded</a></td></tr>
+<tr><td><a href="#friendloggedin">FriendLoggedIn</a></td></tr>
+<tr><td><a href="#friendloggedout">FriendLoggedOut</a></td></tr>
+<tr><td><a href="#friendremoved">FriendRemoved</a></td></tr>
+<tr><td><a href="#friendstatusupdate">FriendStatusUpdate</a></td></tr>
+<tr><td><a href="#ignoreadded">IgnoreAdded</a></td></tr>
+<tr><td><a href="#ignoreremoved">IgnoreRemoved</a></td></tr>
+<tr><td><a href="#setsocialcontactlist">SetSocialContactList</a></td></tr>
+</table>
+
+---
+
+## FriendAdded
++ FriendAdded is [Social Packet](#social-packets)
++ A player has been friended, update cache and UI
+<table>
+<tr>
+<th colspan="3">FriendAdded(friendInfo)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>friendInfo</td>
+<td>structure</td>
+<td><a href="#friendInfo">FriendInfo</a></td>
+</tr>
+</table>
+
+###### FriendInfo
+<table>
+<tr>
+<th colspan="3">FriendInfo(characterId, userId, characterName, familyName, contextId, isOnline)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>characterId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>userId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>characterName</td>
+<td>string</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>familyName</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>contextId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>isOnline</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## FriendLoggedIn
++ FriendLoggedIn is [Social Packet](#social-packets)
++ A friend has come online, update cache and UI
+<table>
+<tr>
+<th colspan="3">FriendLoggedIn(friendInfo)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>friendInfo</td>
+<td>structure</td>
+<td><a href="#friendInfo">FriendInfo</a></td>
+</tr>
+</table>
+
+---
+
+## FriendLoggedOut
++ FriendLoggedOut is [Social Packet](#social-packets)
++ A friend has come offline, update cache and UI
+<table>
+<tr>
+<th colspan="3">FriendLoggedOut(userId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>userId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## FriendRemoved
++ FriendRemoved is [Social Packet](#social-packets)
++ A player has been removed from friend list, update cache and UI
+<table>
+<tr>
+<th colspan="3">FriendRemoved(userId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>userId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## FriendStatusUpdate
++ FriendStatusUpdate is [Social Packet](#social-packets)
++ A member's status has changed, update cache and UI
+<table>
+<tr>
+<th colspan="3">FriendStatusUpdate(friendInfo)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>friendInfo</td>
+<td>structure</td>
+<td><a href="#friendInfo">FriendInfo</a></td>
+</tr>
+</table>
+
+---
+
+## IgnoreAdded
++ IgnoreAdded is [Social Packet](#social-packets)
++ A player has been ignored, update cache and UI
+<table>
+<tr>
+<th colspan="3">IgnoreAdded(ignoredPlayerInfo)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>ignoredPlayerInfo</td>
+<td>structure</td>
+<td><a href="#ignoredplayerinfo">IgnoredPlayerInfo</a></td>
+</tr>
+</table>
+
+###### IgnoredPlayerInfo
+<table>
+<tr>
+<th colspan="3">IgnoredPlayerInfo(characterId, userId, characterName, familyName, isOnline)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>characterId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>userId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>characterName</td>
+<td>string</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>familyName</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>isOnline</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## IgnoreRemoved
++ IgnoreRemoved is [Social Packet](#social-packets)
++ A player has been removed from ignore list, update cache and UI
+<table>
+<tr>
+<th colspan="3">IgnoreRemoved(userId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>userId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## SetSocialContactList
++ SetSocialContactList is [Social Packet](#social-packets)
++ Update friend and ignore list
+<table>
+<tr>
+<th colspan="3">SetSocialContactList(friendList, ignoreList)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>friendList</td>
+<td>list< <a href="#friendinfo">FriendInfo</a>></td>
+<td>List of friendInfo.</td>
+</tr>
+<tr>
+<td>ignoreList</td>
+<td>list< <a href="#ignoredplayerinfo">IgnoredPlayerInfo</a>></td>
+<td>List of ignoredPlayerInfo.</td>
+</tr>
+</table>
+
+***
+
+# Team Packets
+[<< Back to Packet groups by origin](#Packet-groups-by-origin)
++ These packets are used in Team 
++ total 9 packet's
+<table>
+<tr>
+<th>Packets</th>
+</tr>
+<tr><td><a href="#addteammember">AddTeamMember</a></td></tr>
+<tr><td><a href="#joinedteam">JoinedTeam</a></td></tr>
+<tr><td><a href="#leftteam">LeftTeam</a></td></tr>
+<tr><td><a href="#removeteammember">RemoveTeamMember</a></td></tr>
+<tr><td><a href="#scoreboardactive">ScoreBoardActive</a></td></tr>
+<tr><td><a href="#scoreboardgamescore">ScoreBoardGameScore</a></td></tr>
+<tr><td><a href="#scoreboardindividualupdate">ScoreBoardIndividualUpdate</a></td></tr>
+<tr><td><a href="#scoreboardtrackerupdate">ScoreBoardTrackerUpdate</a></td></tr>
+<tr><td><a href="#setnumberofteams">SetNumberOfTeams</a></td></tr>
+</table>
+
+---
+
+## AddTeamMember
++ AddTeamMember is [Team Packet](#team-packets)
++ info ToDo 
+<table>
+<tr>
+<th colspan="3">AddTeamMember(characterId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>characterId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## JoinedTeam
++ JoinedTeam is [Team Packet](#team-packets)
++ A character has joined your team.
+<table>
+<tr>
+<th colspan="3">JoinedTeam(teamId, members)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>teamId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>members</td>
+<td>list< int></td>
+<td>List of character id's.</td>
+</tr>
+</table>
+
+---
+
+## LeftTeam
++ LeftTeam is [Team Packet](#team-packets)
++ A character has left your team.
+<table>
+<tr><th colspan="3">LeftTeam()</th></tr>
+<tr><td colspan="3">0 arguments.</td></tr>
+</table>
+
+---
+
+## RemoveTeamMember
++ RemoveTeamMember is [Team Packet](#team-packets)
++ A character has joined your team.
+<table>
+<tr>
+<th colspan="3">RemoveTeamMember(characterId)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>characterId</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## ScoreBoardActive
++ ScoreBoardActive is [Team Packet](#team-packets)
++ Receive whether the scoreboard is currently active or not.
+<table>
+<tr>
+<th colspan="3">ScoreBoardActive(bActive)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>bActive</td>
+<td>bool</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## ScoreBoardGameScore
++ ScoreBoardGameScore is [Team Packet](#team-packets)
++ Receive the game score for the current battleground.
+<table>
+<tr>
+<th colspan="3">ScoreBoardGameScore(remainingTime, cpData)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>remainingTime</td>
+<td>int</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>cpData</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## ScoreBoardIndividualUpdate
++ ScoreBoardIndividualUpdate is [Team Packet](#team-packets)
++ Update call for just one person.
+<table>
+<tr>
+<th colspan="3">ScoreBoardIndividualUpdate(entityId, individualUpdate)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>entityId</td>
+<td>ulong</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>individualUpdate</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## ScoreBoardTrackerUpdate
++ ScoreBoardTrackerUpdate is [Team Packet](#team-packets)
++ Not sure what data goes in the score board tracker. <= ( original description from tr dev :D )
+<table>
+<tr>
+<th colspan="3">ScoreBoardTrackerUpdate(entityId, trackerUpdate)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>entityId</td>
+<td>ulong</td>
+<td>ToDo</td>
+</tr>
+<tr>
+<td>trackerUpdate</td>
+<td>unknown</td>
+<td>ToDo</td>
+</tr>
+</table>
+
+---
+
+## SetNumberOfTeams
++ SetNumberOfTeams is [Team Packet](#team-packets)
++ The number of teams active on this map have changed.
+<table>
+<tr>
+<th colspan="3">SetNumberOfTeams(numTeams)</th>
+</tr>
+<tr>
+<th>Field name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>numTeams</td>
+<td>int</td>
 <td>ToDo</td>
 </tr>
 </table>
